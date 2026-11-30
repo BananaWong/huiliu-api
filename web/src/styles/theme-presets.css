@@ -33,50 +33,54 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 /* ── Huiliu (fork default; see HUILIU_CHANGES.md) ─────────────────────── */
-/* Banana is the gateway's default. Chart-2 and chart-4 also back the
- * success and warning tokens in the semantic surface bridge. */
+/* A blue field and a yellow cable: blue carries the interface, yellow is
+ * kept for the cable and the main action on the field (see relay.css).
+ * Chart-2 and chart-4 also back the success and warning tokens in the
+ * semantic surface bridge. */
 [data-theme-preset='huiliu'] {
-  --background: #fffdf8;
-  --foreground: #2a2113;
+  --background: #f5f6fa;
+  --foreground: #101737;
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
-  --primary: #80540e;
-  --primary-foreground: #fffdf8;
-  --secondary: #fff0b9;
-  --secondary-foreground: #483719;
-  --ring: #8b5e0c;
-  --chart-1: #996815;
-  --chart-2: #39734a;
-  --chart-3: #435b9e;
-  --chart-4: #b4761b;
-  --chart-5: #8b4774;
+  --primary: #0b2fa8;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eaf9;
+  --secondary-foreground: #14215c;
+  --ring: #2d52db;
+  --chart-1: #1f45d1;
+  --chart-2: #1f8a55;
+  --chart-3: #7a4fd0;
+  --chart-4: #b97a00;
+  --chart-5: #cc3f6c;
   --success-foreground: #ffffff;
   --info-foreground: #ffffff;
-  --preset-sidebar: #fff4cd;
-  --preset-sidebar-accent: #fce69b;
+  --preset-sidebar: #eef1fa;
+  --preset-sidebar-accent: #dbe2f8;
   --sidebar-foreground: var(--foreground);
-  --sidebar-primary: #f6c63a;
-  --sidebar-primary-foreground: #2a2113;
+  --sidebar-primary: #0b2fa8;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-ring: var(--ring);
   --radius: 0.625rem;
 }
 .dark [data-theme-preset='huiliu'] {
-  --background: #211b15;
-  --foreground: #fff5dc;
-  --primary: #ffd66c;
-  --primary-foreground: #2d2417;
-  --secondary: #49391e;
-  --secondary-foreground: #ffedbe;
-  --ring: #ffdc83;
-  --chart-1: #ffd66c;
-  --chart-2: #77c88a;
-  --chart-3: #a9b8f0;
-  --chart-4: #fbb86a;
-  --chart-5: #df9fc9;
-  --success-foreground: #211b15;
-  --info-foreground: #211b15;
-  --preset-sidebar: #2e2416;
-  --preset-sidebar-accent: #4c391b;
+  --background: #0a0f26;
+  --foreground: #eceffe;
+  --primary: #8ea2ff;
+  --primary-foreground: #0a1030;
+  --secondary: #1a2350;
+  --secondary-foreground: #dfe5ff;
+  --ring: #a9b8ff;
+  --chart-1: #8ea2ff;
+  --chart-2: #6fcf97;
+  --chart-3: #b79cff;
+  --chart-4: #ffd426;
+  --chart-5: #ff8fb1;
+  --success-foreground: #0a0f26;
+  --info-foreground: #0a0f26;
+  --preset-sidebar: #0d1330;
+  --preset-sidebar-accent: #1b2658;
+  --sidebar-primary: #8ea2ff;
+  --sidebar-primary-foreground: #0a1030;
 }
 
 /* ── Underground ──────────────────────────────────────────────────────── */

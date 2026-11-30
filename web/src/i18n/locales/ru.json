@@ -7808,6 +7808,10 @@
     "Send demo request": "Отправить тестовый запрос",
     "View API examples": "Примеры подключения",
     "Create your first API key": "Создайте первый ключ API",
-    "Use this key with the API base URL in your app or SDK.": "Укажите ключ и базовый адрес API в приложении или SDK."
+    "Use this key with the API base URL in your app or SDK.": "Укажите ключ и базовый адрес API в приложении или SDK.",
+    "Drag a plug to another socket, or pick one from the lists.": "Перетащите штекер в другое гнездо или выберите вариант в списках.",
+    "This reply is a sample. Nothing is sent from this page.": "Это пример ответа. Страница не отправляет запросов.",
+    "The line is connected.": "Линия подключена.",
+    "Images": "Изображения"
   }
 }

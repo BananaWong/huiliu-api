@@ -7808,6 +7808,10 @@
     "Send demo request": "Gửi yêu cầu mô phỏng",
     "View API examples": "Xem ví dụ tích hợp",
     "Create your first API key": "Tạo khóa API đầu tiên",
-    "Use this key with the API base URL in your app or SDK.": "Điền khóa này và URL cơ sở API vào ứng dụng hoặc SDK."
+    "Use this key with the API base URL in your app or SDK.": "Điền khóa này và URL cơ sở API vào ứng dụng hoặc SDK.",
+    "Drag a plug to another socket, or pick one from the lists.": "Kéo phích cắm sang ổ khác, hoặc chọn trong danh sách.",
+    "This reply is a sample. Nothing is sent from this page.": "Đây là phản hồi mẫu. Trang này không gửi yêu cầu nào.",
+    "The line is connected.": "Đường dây đã được nối.",
+    "Images": "Hình ảnh"
   }
 }

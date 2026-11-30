@@ -7808,6 +7808,10 @@
     "Send demo request": "傳送示範請求",
     "View API examples": "查看串接範例",
     "Create your first API key": "建立第一把 API 金鑰",
-    "Use this key with the API base URL in your app or SDK.": "在應用程式或 SDK 中填寫這把金鑰和 API 位址，即可發出請求。"
+    "Use this key with the API base URL in your app or SDK.": "在應用程式或 SDK 中填寫這把金鑰和 API 位址，即可發出請求。",
+    "Drag a plug to another socket, or pick one from the lists.": "拖動插頭換一個插孔，或直接點選。",
+    "This reply is a sample. Nothing is sent from this page.": "這是範例回應，本頁不會送出任何請求。",
+    "The line is connected.": "線接上了。",
+    "Images": "圖片"
   }
 }

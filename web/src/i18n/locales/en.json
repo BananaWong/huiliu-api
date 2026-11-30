@@ -7808,6 +7808,10 @@
     "Send demo request": "Send demo request",
     "View API examples": "View API examples",
     "Create your first API key": "Create your first API key",
-    "Use this key with the API base URL in your app or SDK.": "Use this key with the API base URL in your app or SDK."
+    "Use this key with the API base URL in your app or SDK.": "Use this key with the API base URL in your app or SDK.",
+    "Drag a plug to another socket, or pick one from the lists.": "Drag a plug to another socket, or pick one from the lists.",
+    "This reply is a sample. Nothing is sent from this page.": "This reply is a sample. Nothing is sent from this page.",
+    "The line is connected.": "The line is connected.",
+    "Images": "Images"
   }
 }

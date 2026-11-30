@@ -102,3 +102,28 @@ Frontend
 - Installations with earlier branding in site settings can set `SystemName` to `巴拿拿中转站`
   and clear the old `Logo`, `HomePageContent`, `About`, and `Footer` values to use the bundled brand.
   Existing custom content continues to take precedence.
+
+## 2026-12-01
+
+Frontend
+- `web/src/huiliu/cable/`: a cable drawn in SVG and moved by a small rope simulation (`rope.ts`,
+  `cable-engine.ts`, `cable-layer.tsx`). The loop stops when the cable hangs still, is scrolled away
+  or the page is hidden; with reduced motion it is drawn at rest and never animates.
+- `web/src/huiliu/patch-bay.tsx`, `web/src/huiliu/patch-samples.ts`, `web/src/huiliu/relay-home.tsx`: the
+  homepage is a patch bay. One cable runs from a client (cURL, Python, Node.js) to an endpoint (chat,
+  images, models, Gemini native); where it is plugged decides the request shown and the sample reply
+  that plays. Both ends are also radio groups, so the keyboard and screen readers reach every
+  combination without dragging; a keyboard choice shows the finished state at once. The reply is
+  written in the page and labelled as a sample; nothing is sent. It replaces `relay-routing-demo.tsx`
+  and the three-tab quickstart.
+- `web/src/huiliu/cable/hanging-cable.tsx`, `web/src/huiliu/auth-shell.tsx`: the sign-in panel shows the
+  same cable in place of the generated artwork (`web/public/banana-switch.webp` is removed).
+- `web/src/huiliu/console-shell.tsx`: the account console has a blue top bar and a separate tab row.
+- `web/src/styles/relay.css`, `web/src/styles/theme-presets.css`: the `huiliu` palette is a blue field
+  with a yellow cable (blue for the interface, yellow kept for the cable and the main action on the
+  field), in light and dark. Parts placed on the field remap the theme tokens locally so upstream
+  controls stay legible there.
+- `web/src/styles/index.css`, `web/package.json`: Martian Mono (OFL-1.1, variable, width axis) for API
+  paths and code.
+- `web/public/logo.png`, `web/public/favicon.ico`: the mark is the cable hanging between two sockets.
+- Locale files: strings for the above in all seven languages.

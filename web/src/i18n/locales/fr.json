@@ -7808,6 +7808,10 @@
     "Send demo request": "Envoyer une requête de démonstration",
     "View API examples": "Voir les exemples d’intégration",
     "Create your first API key": "Créez votre première clé API",
-    "Use this key with the API base URL in your app or SDK.": "Renseignez cette clé et l’URL de base de l’API dans votre application ou SDK."
+    "Use this key with the API base URL in your app or SDK.": "Renseignez cette clé et l’URL de base de l’API dans votre application ou SDK.",
+    "Drag a plug to another socket, or pick one from the lists.": "Faites glisser une fiche vers une autre prise, ou choisissez dans les listes.",
+    "This reply is a sample. Nothing is sent from this page.": "Cette réponse est un exemple. Cette page n'envoie aucune requête.",
+    "The line is connected.": "La ligne est branchée.",
+    "Images": "Images"
   }
 }

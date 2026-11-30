@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
 
+import { HangingCable } from './cable/hanging-cable'
+
 type AuthShellProps = {
   children: React.ReactNode
 }
@@ -55,24 +57,18 @@ export function AuthShell(props: AuthShellProps) {
     <div className='bg-background grid min-h-svh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'>
       <aside className='relay-auth-panel hidden lg:flex lg:flex-col lg:justify-between lg:gap-6 lg:p-10 xl:p-12'>
         <Brand />
-        <img
-          className='relay-auth-art'
-          src='/banana-switch.webp'
-          alt=''
-          width={1200}
-          height={675}
-        />
+        <HangingCable />
         <div className='max-w-md space-y-4'>
-          <p className='text-3xl leading-tight font-semibold tracking-tight xl:text-4xl'>
+          <p className='relay-auth-panel-title'>
             {t('One key for leading AI models')}
           </p>
-          <p className='text-base'>
+          <p className='text-muted-foreground text-base'>
             {t(
               'OpenAI-compatible API with usage-based billing. Every charge is listed in your logs.'
             )}
           </p>
         </div>
-        <p className='text-sm'>
+        <p className='text-muted-foreground text-sm'>
           © {year} {systemName}
         </p>
       </aside>

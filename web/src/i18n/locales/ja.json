@@ -7808,6 +7808,10 @@
     "Send demo request": "デモを実行する",
     "View API examples": "接続例を見る",
     "Create your first API key": "最初の API キーを作成する",
-    "Use this key with the API base URL in your app or SDK.": "アプリや SDK にこのキーと API のベース URL を設定してください。"
+    "Use this key with the API base URL in your app or SDK.": "アプリや SDK にこのキーと API のベース URL を設定してください。",
+    "Drag a plug to another socket, or pick one from the lists.": "プラグを別のソケットへドラッグするか、リストから選んでください。",
+    "This reply is a sample. Nothing is sent from this page.": "これはサンプルの応答です。このページからリクエストは送信されません。",
+    "The line is connected.": "回線がつながりました。",
+    "Images": "画像"
   }
 }
