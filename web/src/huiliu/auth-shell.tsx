@@ -13,30 +13,6 @@ type AuthShellProps = {
   children: React.ReactNode
 }
 
-/** Decorative lines converging into one, echoing the custom home page. */
-function FlowLines() {
-  return (
-    <svg
-      aria-hidden='true'
-      viewBox='0 0 600 800'
-      preserveAspectRatio='xMidYMid slice'
-      className='pointer-events-none absolute inset-0 h-full w-full opacity-40'
-    >
-      {[120, 260, 400, 540, 680].map((y) => (
-        <path
-          key={y}
-          d={`M-40 ${y} C 220 ${y}, 300 400, 640 400`}
-          fill='none'
-          stroke='currentColor'
-          strokeWidth={y === 400 ? 1.6 : 1}
-          strokeDasharray='6 14'
-          strokeLinecap='round'
-        />
-      ))}
-    </svg>
-  )
-}
-
 function Brand(props: { className?: string }) {
   const { t } = useTranslation()
   const { systemName, logo, loading } = useSystemConfig()
@@ -77,22 +53,26 @@ export function AuthShell(props: AuthShellProps) {
 
   return (
     <div className='bg-background grid min-h-svh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'>
-      <aside className='relative hidden overflow-hidden bg-[oklch(0.2_0.03_220)] text-[oklch(0.96_0.01_200)] lg:flex lg:flex-col lg:justify-between lg:p-12'>
-        <div className='absolute inset-0 text-[oklch(0.78_0.13_182)]'>
-          <FlowLines />
-        </div>
-        <Brand className='relative' />
-        <div className='relative max-w-md space-y-4'>
+      <aside className='relay-auth-panel hidden lg:flex lg:flex-col lg:justify-between lg:gap-6 lg:p-10 xl:p-12'>
+        <Brand />
+        <img
+          className='relay-auth-art'
+          src='/banana-switch.webp'
+          alt=''
+          width={1200}
+          height={675}
+        />
+        <div className='max-w-md space-y-4'>
           <p className='text-3xl leading-tight font-semibold tracking-tight xl:text-4xl'>
             {t('One key for leading AI models')}
           </p>
-          <p className='text-base text-[oklch(0.82_0.02_210)]'>
+          <p className='text-base'>
             {t(
               'OpenAI-compatible API with usage-based billing. Every charge is listed in your logs.'
             )}
           </p>
         </div>
-        <p className='relative text-sm text-[oklch(0.7_0.02_210)]'>
+        <p className='text-sm'>
           © {year} {systemName}
         </p>
       </aside>

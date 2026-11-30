@@ -85,3 +85,20 @@ Frontend
 - `web/src/huiliu/health/`: Channel Health page (admin sidebar, `/channel-health`) and Model Status page
   (account tabs, `/model-status`); `web/src/hooks/use-sidebar-data.ts` links them; strings in all seven
   languages; status labels registered in `web/src/i18n/static-keys.ts`.
+
+## 2026-11-30
+
+Frontend
+- `web/src/huiliu/relay-home.tsx` and `web/src/huiliu/relay-routing-demo.tsx`: the built-in homepage puts
+  the API address beside the sign-in and example shortcuts. A simulated request travels from application
+  to gateway to model on demand. Keyboard and reduced-motion users see the completed state immediately.
+  The demo stays in the browser. The quickstart provides cURL, Python and Node.js examples for `/v1/models`.
+- `web/src/features/keys/components/api-keys-table.tsx`: accounts without keys see a first-key action and
+  a link to the homepage code examples.
+- `web/src/styles/relay.css` and `web/src/styles/theme-presets.css`: 巴拿拿中转站 branding and a banana
+  palette for public and authenticated pages. A separate account-navigation row scrolls on small screens.
+- `web/public/logo.png`, `web/public/favicon.ico`, and `web/public/banana-switch.webp`: banana mark and
+  generated industrial-design artwork for the homepage and the authentication layout.
+- Installations with earlier branding in site settings can set `SystemName` to `巴拿拿中转站`
+  and clear the old `Logo`, `HomePageContent`, `About`, and `Footer` values to use the bundled brand.
+  Existing custom content continues to take precedence.

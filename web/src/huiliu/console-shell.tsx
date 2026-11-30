@@ -37,57 +37,34 @@ function ConsoleShell(props: { tabs: NavLink[]; adminHome?: string }) {
       <SearchProvider>
         <SidebarProvider defaultOpen={false} className='flex-col'>
           <SkipToMain />
-          <header className='border-border/60 bg-background/90 sticky top-0 z-40 border-b backdrop-blur-xl'>
+          <header className='relay-console-header z-40 shrink-0 border-b'>
             <div className='mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 md:px-6'>
               <Link
                 to='/'
-                className='flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80'
+                className='flex min-w-0 items-center gap-2 transition-opacity hover:opacity-80'
               >
                 <img
                   src={logo}
                   alt=''
-                  className='size-7 rounded-md object-cover'
+                  className='size-7 shrink-0 rounded-md object-cover'
                 />
-                <span className='hidden text-sm font-semibold tracking-tight sm:inline'>
+                <span className='truncate text-sm font-bold tracking-tight'>
                   {systemName}
                 </span>
               </Link>
-              <nav
-                aria-label={t('Console')}
-                className='-mb-px flex min-w-0 flex-1 items-stretch gap-1 self-stretch overflow-x-auto'
-              >
-                {props.tabs.map((item) => {
-                  const url = String(item.url)
-                  const active = isActivePath(pathname, url)
-                  const Icon = item.icon
-                  return (
-                    <Link
-                      key={url}
-                      to={url}
-                      aria-current={active ? 'page' : undefined}
-                      className={cn(
-                        'inline-flex shrink-0 items-center gap-1.5 border-b-2 px-2.5 text-sm font-medium whitespace-nowrap transition-colors',
-                        active
-                          ? 'border-primary text-foreground'
-                          : 'text-muted-foreground hover:text-foreground border-transparent'
-                      )}
-                    >
-                      {Icon && <Icon aria-hidden='true' className='size-4' />}
-                      {t(item.title)}
-                    </Link>
-                  )
-                })}
+              <div className='ml-auto flex shrink-0 items-center gap-1'>
                 {props.adminHome && (
                   <Link
                     to={props.adminHome}
-                    className='text-muted-foreground hover:text-foreground inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2.5 text-sm font-medium whitespace-nowrap transition-colors'
+                    aria-label={t('Admin console')}
+                    className='text-muted-foreground hover:text-foreground hover:bg-background/70 inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors'
                   >
                     <Shield aria-hidden='true' className='size-4' />
-                    {t('Admin console')}
+                    <span className='hidden sm:inline'>
+                      {t('Admin console')}
+                    </span>
                   </Link>
                 )}
-              </nav>
-              <div className='flex shrink-0 items-center gap-1'>
                 <NotificationPopover
                   open={notifications.popoverOpen}
                   onOpenChange={notifications.setPopoverOpen}
@@ -103,10 +80,35 @@ function ConsoleShell(props: { tabs: NavLink[]; adminHome?: string }) {
                 <ProfileDropdown />
               </div>
             </div>
+            <nav
+              aria-label={t('Console')}
+              className='relay-console-nav mx-auto flex h-12 max-w-7xl items-center gap-1 overflow-x-auto px-4 md:px-6'
+            >
+              {props.tabs.map((item) => {
+                const url = String(item.url)
+                const active = isActivePath(pathname, url)
+                const Icon = item.icon
+                return (
+                  <Link
+                    key={url}
+                    to={url}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-colors',
+                      !active &&
+                        'text-muted-foreground hover:text-foreground hover:bg-background/70'
+                    )}
+                  >
+                    {Icon && <Icon aria-hidden='true' className='size-4' />}
+                    {t(item.title)}
+                  </Link>
+                )
+              })}
+            </nav>
           </header>
           <div
             id='content'
-            className='@container/content mx-auto flex h-[calc(100svh-3.5rem)] min-h-0 w-full max-w-7xl flex-col overflow-hidden'
+            className='@container/content mx-auto flex h-[calc(100svh-6.5rem-1px)] min-h-0 w-full max-w-7xl flex-col overflow-hidden'
           >
             <AnimatedOutlet />
           </div>

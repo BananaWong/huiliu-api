@@ -202,7 +202,7 @@ export function PublicHeader(props: PublicHeaderProps) {
       {/* huiliu: full-width bar with a bottom rule instead of the floating pill */}
       <header
         className={cn(
-          'border-border/60 bg-background/85 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-shadow duration-300',
+          'relay-site-header fixed inset-x-0 top-0 z-50 border-b transition-shadow duration-300',
           scrolled && 'shadow-[0_4px_16px_-10px_rgba(0,0,0,0.18)]'
         )}
       >
@@ -218,7 +218,7 @@ export function PublicHeader(props: PublicHeaderProps) {
                   {logoContent}
                 </div>
                 <span
-                  className='max-w-48 truncate text-sm font-semibold tracking-tight'
+                  className='max-w-48 truncate text-base font-bold tracking-tight'
                   title={displaySiteName}
                 >
                   {loading ? (
@@ -260,13 +260,13 @@ export function PublicHeader(props: PublicHeaderProps) {
                     key={`${link.title}:${link.href}`}
                     to={link.href}
                     title={t(link.title)}
+                    aria-current={isActive ? 'page' : undefined}
                     disabled={link.disabled}
                     onClick={(event) => handleNavLinkClick(event, link)}
                     className={cn(
                       'relative min-w-0 truncate rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200',
-                      isActive
-                        ? 'text-foreground after:bg-primary after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full'
-                        : 'text-muted-foreground hover:text-foreground',
+                      !isActive &&
+                        'text-muted-foreground hover:text-foreground',
                       link.disabled && 'pointer-events-none opacity-50'
                     )}
                   >
@@ -317,6 +317,8 @@ export function PublicHeader(props: PublicHeaderProps) {
                 className='size-9'
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label={t('Toggle navigation menu')}
+                aria-expanded={mobileOpen}
+                aria-controls='relay-mobile-navigation'
               >
                 <div className='relative size-4'>
                   <span
@@ -346,6 +348,8 @@ export function PublicHeader(props: PublicHeaderProps) {
 
       {/* Mobile full-screen overlay */}
       <div
+        id='relay-mobile-navigation'
+        inert={!mobileOpen}
         className={cn(
           'bg-background/98 fixed inset-0 z-40 backdrop-blur-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:pointer-events-none lg:hidden',
           mobileOpen

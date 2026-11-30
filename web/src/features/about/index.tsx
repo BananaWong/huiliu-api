@@ -17,37 +17,32 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
-import { Construction } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
 import { RichContent } from '@/components/rich-content'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useSystemConfig } from '@/hooks/use-system-config'
 import { LicenseNotice } from '@/huiliu/license-notice'
 import { isHttpUrl, isLikelyHtml } from '@/lib/content-format'
 import { requireServerSuccess } from '@/lib/server-error-message'
 
 import { getAboutContent } from './api'
 
-function EmptyAboutState() {
+function RelayAbout() {
   const { t } = useTranslation()
+  const { systemName, logo } = useSystemConfig()
 
   return (
-    <div className='flex min-h-[60vh] items-center justify-center p-8'>
-      <div className='max-w-2xl space-y-6 text-center'>
-        <div className='flex justify-center'>
-          <Construction className='text-muted-foreground h-24 w-24' />
-        </div>
-        <div className='space-y-2'>
-          <h2 className='text-2xl font-bold'>{t('No About Content Set')}</h2>
-          <p className='text-muted-foreground'>
-            {t(
-              'The administrator has not configured any about content yet. You can set it in the settings page, supporting HTML or URL.'
-            )}
-          </p>
-        </div>
-      </div>
-    </div>
+    <header className='relay-catalog-header mx-auto mt-6 mb-10 max-w-3xl space-y-4'>
+      <img src={logo} className='size-12 rounded-xl' alt='' />
+      <h1 className='relay-catalog-title'>{systemName}</h1>
+      <p className='max-w-xl text-base leading-relaxed'>
+        {t(
+          'OpenAI-compatible API with usage-based billing. Every charge is listed in your logs.'
+        )}
+      </p>
+    </header>
   )
 }
 
@@ -79,7 +74,7 @@ export function About() {
   if (!hasContent) {
     return (
       <PublicLayout>
-        <EmptyAboutState />
+        <RelayAbout />
         <LicenseNotice />
       </PublicLayout>
     )

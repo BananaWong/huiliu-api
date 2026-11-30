@@ -17,9 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { flexRender, type Table as TanstackTable } from '@tanstack/react-table'
-import { Database } from 'lucide-react'
+import { Database, KeyRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -31,8 +31,10 @@ import {
   useDataTable,
 } from '@/components/data-table'
 import { StatusBadge } from '@/components/status-badge'
+import { Button } from '@/components/ui/button'
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -217,7 +219,7 @@ function ApiKeysMobileList({
 
 export function ApiKeysTable() {
   const { t } = useTranslation()
-  const { refreshTrigger } = useApiKeys()
+  const { refreshTrigger, setOpen } = useApiKeys()
   const [now, setNow] = useState(() => Date.now())
   const columns = useApiKeysColumns(now)
 
@@ -261,7 +263,7 @@ export function ApiKeysTable() {
 
   // Fetch data with React Query
   // eslint-disable-next-line @tanstack/query/exhaustive-deps
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading, isFetching, isPlaceholderData } = useQuery({
     queryKey: [
       'keys',
       pagination.pageIndex + 1,
@@ -337,6 +339,38 @@ export function ApiKeysTable() {
       }))
     }
   }, [columnVisibility, table])
+
+  if (
+    data?.total === 0 &&
+    !isPlaceholderData &&
+    !shouldSearch &&
+    columnFilters.length === 0
+  ) {
+    return (
+      <Empty className='relay-keys-onboarding'>
+        <EmptyHeader>
+          <EmptyMedia variant='icon'>
+            <KeyRound aria-hidden='true' />
+          </EmptyMedia>
+          <EmptyTitle>{t('Create your first API key')}</EmptyTitle>
+          <EmptyDescription>
+            {t('Use this key with the API base URL in your app or SDK.')}
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent className='w-auto flex-row flex-wrap justify-center'>
+          <Button onClick={() => setOpen('create')}>
+            {t('Create API Key')}
+          </Button>
+          <Button
+            variant='outline'
+            render={<Link to='/' hash='relay-quickstart' />}
+          >
+            {t('View API examples')}
+          </Button>
+        </EmptyContent>
+      </Empty>
+    )
+  }
 
   return (
     <DataTablePage

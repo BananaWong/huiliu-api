@@ -1,3 +1,4 @@
+import { Box } from 'lucide-react'
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -19,6 +20,8 @@ For commercial licensing, please contact support@quantumnous.com
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { EmptyState as CatalogEmptyState } from '@/components/empty-state'
+import { ErrorState } from '@/components/error-state'
 import { PublicLayout } from '@/components/layout'
 import { PageTransition } from '@/components/page-transition'
 
@@ -50,6 +53,8 @@ export function Pricing() {
     endpointMap,
     autoGroups,
     isLoading,
+    error,
+    refetch,
     priceRate,
     usdExchangeRate,
   } = usePricingData()
@@ -158,80 +163,52 @@ export function Pricing() {
     )
   }
 
+  const hasCatalog = models.length > 0
+
   return (
     <PublicLayout showMainContainer={false}>
       <div className='relative'>
-        {/* huiliu: plain teal wash and a left-aligned page header */}
-        <div
-          aria-hidden
-          className='pointer-events-none absolute inset-x-0 top-0 h-[320px]'
-          style={{
-            background:
-              'linear-gradient(180deg, color-mix(in oklch, var(--primary) 9%, transparent) 0%, transparent 100%)',
-          }}
-        />
-        <PageTransition className='relative mx-auto w-full max-w-[1800px] px-3 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10 xl:px-8'>
-          <header className='border-border/60 mb-6 grid gap-4 border-b pt-6 pb-6 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-end'>
+        <PageTransition className='relative mx-auto w-full max-w-7xl px-4 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-10'>
+          <header className='relay-catalog-header mb-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-end'>
             <div className='min-w-0'>
-              <h1 className='text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.2] font-bold tracking-tight'>
-                {t('Model Square')}
-              </h1>
-              <p className='text-muted-foreground mt-2 text-sm sm:text-base'>
-                {t('This site currently has {{count}} models enabled', {
-                  count: models?.length || 0,
-                })}
-              </p>
-              <p className='text-muted-foreground/80 mt-1 max-w-2xl text-xs leading-relaxed sm:text-sm'>
-                {t(
-                  'Discover curated AI models, compare pricing and capabilities, and choose the right model for every scenario.'
-                )}
-              </p>
-            </div>
-            <SearchBar
-              value={searchInput}
-              onChange={setSearchInput}
-              onClear={clearSearch}
-              placeholder={t(
-                'Search model name, provider, endpoint, or tag...'
+              <h1 className='relay-catalog-title'>{t('Model Square')}</h1>
+              {hasCatalog && (
+                <p className='text-muted-foreground mt-2 text-sm sm:text-base'>
+                  {t('This site currently has {{count}} models enabled', {
+                    count: models.length,
+                  })}
+                </p>
               )}
-              className='w-full'
-            />
+            </div>
+            {hasCatalog && (
+              <SearchBar
+                value={searchInput}
+                onChange={setSearchInput}
+                onClear={clearSearch}
+                placeholder={t(
+                  'Search model name, provider, endpoint, or tag...'
+                )}
+                className='w-full'
+              />
+            )}
           </header>
 
-          <div className='grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]'>
-            <PricingSidebar
-              quotaTypeFilter={quotaTypeFilter}
-              endpointTypeFilter={endpointTypeFilter}
-              vendorFilter={vendorFilter}
-              groupFilter={groupFilter}
-              tagFilter={tagFilter}
-              onQuotaTypeChange={setQuotaTypeFilter}
-              onEndpointTypeChange={setEndpointTypeFilter}
-              onVendorChange={setVendorFilter}
-              onGroupChange={setGroupFilter}
-              onTagChange={setTagFilter}
-              vendors={vendors || []}
-              groups={availableGroups}
-              groupRatios={groupRatio}
-              tags={availableTags}
-              models={models || []}
-              hasActiveFilters={hasActiveFilters}
-              onClearFilters={clearFilters}
-              className='hover-scrollbar sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto xl:block'
+          {!hasCatalog && error && (
+            <ErrorState
+              title={t('Failed to load models')}
+              onRetry={() => void refetch()}
             />
-
-            <main className='min-w-0 space-y-4'>
-              <PricingToolbar
-                filteredCount={filteredModels.length}
-                totalCount={models?.length}
-                sortBy={sortBy}
-                onSortChange={setSortBy}
-                tokenUnit={tokenUnit}
-                onTokenUnitChange={setTokenUnit}
-                showRechargePrice={showRechargePrice}
-                onRechargePriceChange={setShowRechargePrice}
-                viewMode={viewMode}
-                onViewModeChange={setViewMode}
+          )}
+          {!hasCatalog && !error && (
+            <CatalogEmptyState
+              icon={Box}
+              title={t('No models available')}
+              bordered
+            />
+          )}
+          {hasCatalog && (
+            <div className='grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]'>
+              <PricingSidebar
                 quotaTypeFilter={quotaTypeFilter}
                 endpointTypeFilter={endpointTypeFilter}
                 vendorFilter={vendorFilter}
@@ -248,13 +225,46 @@ export function Pricing() {
                 tags={availableTags}
                 models={models || []}
                 hasActiveFilters={hasActiveFilters}
-                activeFilterCount={activeFilterCount}
                 onClearFilters={clearFilters}
+                className='hover-scrollbar sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto xl:block'
               />
 
-              {renderPricingContent()}
-            </main>
-          </div>
+              <main className='min-w-0 space-y-4'>
+                <PricingToolbar
+                  filteredCount={filteredModels.length}
+                  totalCount={models?.length}
+                  sortBy={sortBy}
+                  onSortChange={setSortBy}
+                  tokenUnit={tokenUnit}
+                  onTokenUnitChange={setTokenUnit}
+                  showRechargePrice={showRechargePrice}
+                  onRechargePriceChange={setShowRechargePrice}
+                  viewMode={viewMode}
+                  onViewModeChange={setViewMode}
+                  quotaTypeFilter={quotaTypeFilter}
+                  endpointTypeFilter={endpointTypeFilter}
+                  vendorFilter={vendorFilter}
+                  groupFilter={groupFilter}
+                  tagFilter={tagFilter}
+                  onQuotaTypeChange={setQuotaTypeFilter}
+                  onEndpointTypeChange={setEndpointTypeFilter}
+                  onVendorChange={setVendorFilter}
+                  onGroupChange={setGroupFilter}
+                  onTagChange={setTagFilter}
+                  vendors={vendors || []}
+                  groups={availableGroups}
+                  groupRatios={groupRatio}
+                  tags={availableTags}
+                  models={models || []}
+                  hasActiveFilters={hasActiveFilters}
+                  activeFilterCount={activeFilterCount}
+                  onClearFilters={clearFilters}
+                />
+
+                {renderPricingContent()}
+              </main>
+            </div>
+          )}
 
           {selectedModel && (
             <ModelDetailsDrawer

@@ -33,39 +33,50 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 /* ── Huiliu (fork default; see HUILIU_CHANGES.md) ─────────────────────── */
-/* Teal ink palette shared with the custom home page. Surfaces are derived
- * from --primary by the semantic surface bridge below; chart-2 / chart-4 are
- * green / amber because the bridge maps them to success / warning. */
+/* Banana is the gateway's default. Chart-2 and chart-4 also back the
+ * success and warning tokens in the semantic surface bridge. */
 [data-theme-preset='huiliu'] {
-  --primary: oklch(0.511 0.086 186.4);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.954 0.024 184);
-  --secondary-foreground: oklch(0.32 0.05 190);
-  --ring: oklch(0.6 0.104 184.7);
-  --chart-1: oklch(0.6 0.104 184.7);
-  --chart-2: oklch(0.64 0.15 155);
-  --chart-3: oklch(0.62 0.14 240);
-  --chart-4: oklch(0.77 0.15 75);
-  --chart-5: oklch(0.6 0.15 290);
-  --sidebar-primary: oklch(0.511 0.086 186.4);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-ring: oklch(0.6 0.104 184.7);
+  --background: #fffdf8;
+  --foreground: #2a2113;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --primary: #80540e;
+  --primary-foreground: #fffdf8;
+  --secondary: #fff0b9;
+  --secondary-foreground: #483719;
+  --ring: #8b5e0c;
+  --chart-1: #996815;
+  --chart-2: #39734a;
+  --chart-3: #435b9e;
+  --chart-4: #b4761b;
+  --chart-5: #8b4774;
+  --success-foreground: #ffffff;
+  --info-foreground: #ffffff;
+  --preset-sidebar: #fff4cd;
+  --preset-sidebar-accent: #fce69b;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: #f6c63a;
+  --sidebar-primary-foreground: #2a2113;
+  --sidebar-ring: var(--ring);
   --radius: 0.625rem;
 }
 .dark [data-theme-preset='huiliu'] {
-  --primary: oklch(0.777 0.152 181.9);
-  --primary-foreground: oklch(0.24 0.045 192);
-  --secondary: oklch(0.3 0.04 190);
-  --secondary-foreground: oklch(0.93 0.03 185);
-  --ring: oklch(0.777 0.152 181.9);
-  --chart-1: oklch(0.777 0.152 181.9);
-  --chart-2: oklch(0.74 0.15 155);
-  --chart-3: oklch(0.7 0.13 240);
-  --chart-4: oklch(0.82 0.14 80);
-  --chart-5: oklch(0.7 0.14 290);
-  --sidebar-primary: oklch(0.777 0.152 181.9);
-  --sidebar-primary-foreground: oklch(0.24 0.045 192);
-  --sidebar-ring: oklch(0.777 0.152 181.9);
+  --background: #211b15;
+  --foreground: #fff5dc;
+  --primary: #ffd66c;
+  --primary-foreground: #2d2417;
+  --secondary: #49391e;
+  --secondary-foreground: #ffedbe;
+  --ring: #ffdc83;
+  --chart-1: #ffd66c;
+  --chart-2: #77c88a;
+  --chart-3: #a9b8f0;
+  --chart-4: #fbb86a;
+  --chart-5: #df9fc9;
+  --success-foreground: #211b15;
+  --info-foreground: #211b15;
+  --preset-sidebar: #2e2416;
+  --preset-sidebar-accent: #4c391b;
 }
 
 /* ── Underground ──────────────────────────────────────────────────────── */
@@ -464,8 +475,8 @@ For commercial licensing, please contact support@quantumnous.com
  *     cards/borders rather than tinting them with the clay accent).
  *   - `simple-large`: keeps intentionally neutral, high-contrast surfaces. */
 [data-theme-preset]:not([data-theme-preset='default']):not(
-  [data-theme-preset='anthropic']
-):not([data-theme-preset='simple-large']) {
+    [data-theme-preset='anthropic']
+  ):not([data-theme-preset='simple-large']) {
   --card: color-mix(in oklch, var(--primary) 3%, var(--background));
   --popover: color-mix(in oklch, var(--primary) 5%, var(--background));
   --muted: color-mix(in oklch, var(--primary) 7%, var(--background));
@@ -478,8 +489,14 @@ For commercial licensing, please contact support@quantumnous.com
   --accent-foreground: var(--foreground);
   --border: color-mix(in oklch, var(--primary) 20%, var(--background));
   --input: color-mix(in oklch, var(--primary) 22%, var(--background));
-  --sidebar: color-mix(in oklch, var(--primary) 4%, var(--background));
-  --sidebar-accent: color-mix(in oklch, var(--primary) 14%, var(--background));
+  --sidebar: var(
+    --preset-sidebar,
+    color-mix(in oklch, var(--primary) 4%, var(--background))
+  );
+  --sidebar-accent: var(
+    --preset-sidebar-accent,
+    color-mix(in oklch, var(--primary) 14%, var(--background))
+  );
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: color-mix(in oklch, var(--primary) 18%, var(--background));
   --success: var(--chart-2);
@@ -502,8 +519,14 @@ For commercial licensing, please contact support@quantumnous.com
   --accent: color-mix(in oklch, var(--primary) 18%, var(--background));
   --border: color-mix(in oklch, var(--primary) 24%, var(--background));
   --input: color-mix(in oklch, var(--primary) 28%, var(--background));
-  --sidebar: color-mix(in oklch, var(--primary) 5%, var(--background));
-  --sidebar-accent: color-mix(in oklch, var(--primary) 18%, var(--background));
+  --sidebar: var(
+    --preset-sidebar,
+    color-mix(in oklch, var(--primary) 5%, var(--background))
+  );
+  --sidebar-accent: var(
+    --preset-sidebar-accent,
+    color-mix(in oklch, var(--primary) 18%, var(--background))
+  );
   --sidebar-border: color-mix(in oklch, var(--primary) 22%, var(--background));
 }
 

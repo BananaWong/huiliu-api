@@ -21,8 +21,7 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-// huiliu: neutral fallback shown only until the SystemName option loads
-export const DEFAULT_SYSTEM_NAME = 'API'
+export const DEFAULT_SYSTEM_NAME = '巴拿拿中转站'
 export const DEFAULT_LOGO = '/logo.png'
 
 // LocalStorage Keys

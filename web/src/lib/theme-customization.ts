@@ -25,10 +25,10 @@ For commercial licensing, please contact support@quantumnous.com
 
 export const THEME_PRESETS = [
   {
-    // huiliu: fork default palette (teal ink), see HUILIU_CHANGES.md
+    // Keep the preset ID so saved preferences pick up the current brand palette.
     value: 'huiliu',
-    name: 'Teal Ink',
-    swatches: ['oklch(0.511 0.086 186.4)', 'oklch(0.24 0.045 192)'],
+    name: 'Banana',
+    swatches: ['#f6c63a', '#2a2113'],
   },
   {
     value: 'default',

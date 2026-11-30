@@ -1,0 +1,524 @@
+/*
+This file is part of a modified version of new-api (https://github.com/QuantumNous/new-api),
+licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md.
+*/
+@layer components {
+  :root {
+    --relay-field: #fff0b9;
+    --relay-hero-background: #fff1bc;
+    --relay-hero-ink: #2a2113;
+    --relay-ink: #352716;
+    --relay-code: #302318;
+    --relay-signal: #ffdc73;
+    --relay-rule: #e2d2a4;
+  }
+
+  .dark {
+    --relay-field: #3b2d19;
+    --relay-hero-background: #3b2d19;
+    --relay-hero-ink: #fff4d8;
+    --relay-ink: #fff4d8;
+    --relay-rule: #665337;
+  }
+
+  .relay-width {
+    width: min(76rem, calc(100% - clamp(2rem, 7vw, 6rem)));
+    margin-inline: auto;
+  }
+
+  .relay-site-header {
+    background: color-mix(in srgb, var(--relay-field) 43%, var(--background));
+    border-color: var(--relay-rule);
+  }
+
+  .relay-site-header a[aria-current='page'] {
+    color: var(--relay-ink);
+    background: var(--relay-field);
+  }
+
+  .relay-home :is(a, button, pre):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .relay-home ::selection {
+    color: #2a2113;
+    background: #ffdc73;
+  }
+
+  .relay-intro {
+    padding: 7rem 0 clamp(2rem, 5vw, 4.5rem);
+    background: var(--relay-hero-background);
+    color: var(--relay-hero-ink);
+    border-bottom: 1px solid var(--relay-rule);
+  }
+
+  .relay-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .relay-hero-copy h1,
+  .relay-quickstart h2,
+  .relay-reference h2,
+  .relay-catalog-title {
+    font-family:
+      'Public Sans Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 760;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+
+  .relay-hero-copy h1 {
+    font-size: clamp(2.55rem, 5vw, 5rem);
+    line-height: 1.08;
+  }
+
+  .relay-hero-copy h1 span {
+    display: block;
+  }
+
+  .relay-hero-copy p {
+    margin-top: 1.35rem;
+    max-width: 32rem;
+    color: color-mix(
+      in srgb,
+      var(--relay-hero-ink) 88%,
+      var(--relay-hero-background)
+    );
+    font-size: clamp(1rem, 1.65vw, 1.16rem);
+    line-height: 1.7;
+  }
+
+  .relay-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.8rem;
+  }
+
+  .relay-actions a {
+    min-height: 2.75rem;
+    min-width: 6rem;
+    padding-inline: 1.2rem;
+    border-radius: 0.5rem;
+  }
+
+  .relay-start {
+    --primary: #352716;
+    --primary-foreground: #fff4d8;
+  }
+
+  .dark .relay-start {
+    --primary: #ffdc73;
+    --primary-foreground: #352716;
+  }
+
+  .relay-routing {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #2a2118;
+    color: #fff0cc;
+  }
+
+  .relay-routing-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .relay-routing-controls {
+    padding: 1rem 1.15rem;
+    border-top: 1px solid #5d4931;
+  }
+
+  .relay-routing-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    font-size: 0.79rem;
+    font-weight: 600;
+    text-align: center;
+    min-height: 2.25rem;
+  }
+
+  .relay-routing-steps li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .relay-routing-steps svg,
+  .relay-routing-status svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: #ffdc73;
+  }
+
+  .relay-routing-track {
+    height: 1px;
+    margin: 0.5rem 0 1.2rem;
+    background: #7c6241;
+  }
+
+  .relay-routing-packet {
+    display: grid;
+    width: calc(100% / 3);
+    height: 1px;
+    place-items: center;
+  }
+
+  .relay-routing-packet::after {
+    content: '';
+    width: 0.65rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffdc73;
+    transform: translateY(-45%);
+  }
+
+  .relay-routing[data-state='running'] .relay-routing-packet {
+    animation: relay-packet-travel 950ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+
+  .relay-routing[data-state='complete'] .relay-routing-packet {
+    transform: translateX(200%);
+  }
+
+  @keyframes relay-packet-travel {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(200%);
+    }
+  }
+
+  .relay-routing-action,
+  .relay-routing-status {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .relay-routing-action {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .relay-routing-status {
+    color: #f0d8ae;
+    font-size: 0.79rem;
+    min-height: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .relay-routing[data-state='running'] .relay-routing-packet {
+      animation-duration: 0.01ms;
+    }
+  }
+
+  .relay-endpoint {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.8rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--relay-rule);
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--background) 82%, var(--relay-field));
+    color: var(--relay-ink);
+  }
+
+  .relay-endpoint > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--primary);
+  }
+
+  .relay-endpoint > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.15rem;
+  }
+
+  .relay-endpoint span,
+  .relay-endpoint code {
+    font-size: 0.88rem;
+  }
+
+  .relay-endpoint code {
+    overflow-wrap: anywhere;
+  }
+
+  .relay-quickstart {
+    scroll-margin-top: 5.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(1.75rem, 6vw, 6rem);
+    align-items: start;
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .relay-quickstart h2,
+  .relay-reference h2 {
+    font-size: clamp(1.65rem, 3vw, 2.8rem);
+    color: var(--relay-ink);
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  .relay-steps {
+    margin-top: 1.15rem;
+  }
+
+  .relay-steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--relay-rule);
+    font-size: 0.95rem;
+  }
+
+  .relay-steps svg {
+    flex: 0 0 1.1rem;
+    height: 1.1rem;
+    color: var(--primary);
+  }
+
+  .relay-code {
+    min-width: 0;
+    gap: 0;
+    background: var(--relay-code);
+    color: #fff4dc;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    --muted: #543e24;
+    --muted-foreground: #f6dca6;
+    --foreground: #fff4dc;
+    --background: #ffdc73;
+    --input: #ffdc73;
+  }
+
+  .relay-code-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #66503a;
+  }
+
+  .relay-code-header code {
+    font-size: 0.82rem;
+  }
+
+  .relay-code-header code span {
+    color: var(--relay-signal);
+  }
+
+  .relay-code [data-slot='tabs-trigger'] {
+    padding-inline: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .relay-code-body {
+    position: relative;
+    min-width: 0;
+  }
+
+  .relay-code-body pre {
+    margin: 0;
+    padding: 1.25rem 3.5rem 1.25rem 1rem;
+    min-height: 15rem;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    overflow: auto;
+    scrollbar-color: #8b7046 transparent;
+  }
+
+  .relay-code-body button {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.65rem;
+    background: var(--relay-code);
+    color: #fff4dc;
+  }
+
+  .relay-code-body button:hover {
+    background: #5d4425;
+    color: #fff4dc;
+  }
+
+  .relay-code :is(button, pre):focus-visible {
+    outline-color: var(--relay-signal);
+    outline-offset: -2px;
+  }
+
+  .relay-code-note {
+    border-top: 1px solid #66503a;
+    padding: 0.9rem 1rem;
+    color: #ebd4ac;
+    font-size: 0.82rem;
+  }
+
+  .relay-reference {
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .relay-endpoint-list {
+    margin-top: 1.15rem;
+    border-top: 1px solid var(--relay-rule);
+  }
+
+  .relay-endpoint-list li {
+    display: grid;
+    grid-template-columns: 3.35rem minmax(0, 1fr) minmax(13rem, 0.6fr);
+    align-items: center;
+    column-gap: 0.9rem;
+    min-height: 3.5rem;
+    padding: 0.7rem 0.4rem;
+    border-bottom: 1px solid var(--relay-rule);
+    font-size: 0.88rem;
+  }
+
+  .relay-endpoint-list code {
+    overflow-wrap: anywhere;
+  }
+
+  .relay-http-method {
+    justify-self: start;
+    padding: 0.22rem 0.35rem;
+    border-radius: 0.22rem;
+    background: var(--relay-field);
+    color: var(--relay-ink);
+    font-size: 0.75rem;
+  }
+
+  .relay-footer {
+    background: var(--relay-field);
+    border-color: var(--relay-rule);
+  }
+
+  .relay-catalog-header {
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+    min-height: 10rem;
+    color: var(--relay-ink);
+    background: var(--relay-field);
+    border-radius: 0.875rem;
+  }
+
+  .relay-catalog-title {
+    font-size: clamp(1.8rem, 4vw, 3.4rem);
+    line-height: 1.15;
+  }
+
+  .relay-console-header {
+    background: var(--relay-field);
+    border-color: var(--relay-rule);
+  }
+
+  .relay-console-nav {
+    scrollbar-color: var(--relay-rule) transparent;
+  }
+
+  .relay-console-nav a[aria-current='page'] {
+    background: var(--background);
+    color: var(--relay-ink);
+    box-shadow: inset 0 0 0 1px var(--relay-rule);
+  }
+
+  .relay-keys-onboarding {
+    min-height: clamp(16rem, 45vh, 24rem);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--relay-field) 52%, var(--background));
+    color: var(--relay-ink);
+  }
+
+  .relay-auth-panel {
+    background: var(--relay-hero-background);
+    color: var(--relay-hero-ink);
+  }
+
+  .relay-auth-art {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 49svh;
+    object-fit: cover;
+    border-radius: 1rem;
+    background: #2a2118;
+  }
+
+  @media (max-width: 767px) {
+    .relay-intro {
+      padding-top: 6rem;
+    }
+
+    .relay-hero,
+    .relay-quickstart {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .relay-endpoint {
+      margin-top: 1.25rem;
+      gap: 0.6rem;
+    }
+
+    .relay-endpoint span,
+    .relay-endpoint code {
+      font-size: 0.78rem;
+    }
+
+    .relay-endpoint-list li {
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: 0.2rem;
+    }
+
+    .relay-endpoint-list li span {
+      grid-column: 2;
+      color: var(--muted-foreground);
+    }
+  }
+}
+
+@layer utilities {
+  .relay-routing .relay-routing-button {
+    background: #ffdc73;
+    border-color: transparent;
+    color: #352716;
+  }
+
+  .relay-routing .relay-routing-button:hover {
+    background: #ffe8a1;
+    color: #352716;
+  }
+
+  .relay-routing .relay-routing-button:focus-visible {
+    outline-color: #ffdc73;
+  }
+
+  .relay-code [data-slot='tabs-trigger'][data-active] {
+    background: var(--relay-signal);
+    color: #352716;
+  }
+
+  .relay-footer > div {
+    max-width: 79rem;
+    padding-block: 2rem;
+  }
+
+  .relay-footer > div > div + div {
+    margin-top: 1.5rem;
+  }
+}
