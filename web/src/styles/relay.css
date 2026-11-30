@@ -548,18 +548,29 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 
   /* ── Narrow screens ───────────────────────────────────────────────── */
 
-  @media (max-width: 899px) {
-    .relay-readout {
-      grid-template-columns: minmax(0, 1fr);
+  /* Not enough room between the columns for the hint: it moves under the
+     board, below the room the cable sags into. */
+  @media (max-width: 1199px) {
+    .relay-board {
+      flex-wrap: wrap;
+      padding-bottom: 1.25rem;
     }
 
     .relay-board-hint {
       position: static;
+      order: 3;
+      flex-basis: 100%;
       width: auto;
       max-width: none;
-      margin-top: 1rem;
+      margin-top: 7.5rem;
       transform: none;
       text-align: left;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .relay-readout {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -578,7 +589,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
     .relay-board {
       --relay-cable-width: 12px;
       flex-direction: column;
-      padding-bottom: 1.25rem;
+      flex-wrap: nowrap;
     }
 
     .relay-jacks {
@@ -622,7 +633,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
     }
 
     .relay-board-hint {
-      order: 3;
+      margin-top: 1rem;
     }
 
     .relay-screen pre {
