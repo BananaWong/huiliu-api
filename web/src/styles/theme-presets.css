@@ -48,11 +48,12 @@ For commercial licensing, please contact support@quantumnous.com
   --secondary-foreground: #14215c;
   --ring: #2d52db;
   --chart-1: #1f45d1;
-  --chart-2: #1f8a55;
+  --chart-2: #1a7a4b;
   --chart-3: #7a4fd0;
-  --chart-4: #b97a00;
+  --chart-4: #c08000;
   --chart-5: #cc3f6c;
   --success-foreground: #ffffff;
+  --warning-foreground: #1b1602;
   --info-foreground: #ffffff;
   --preset-sidebar: #eef1fa;
   --preset-sidebar-accent: #dbe2f8;
@@ -76,6 +77,7 @@ For commercial licensing, please contact support@quantumnous.com
   --chart-4: #ffd426;
   --chart-5: #ff8fb1;
   --success-foreground: #0a0f26;
+  --warning-foreground: #1b1602;
   --info-foreground: #0a0f26;
   --preset-sidebar: #0d1330;
   --preset-sidebar-accent: #1b2658;

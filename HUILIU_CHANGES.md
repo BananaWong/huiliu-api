@@ -107,15 +107,17 @@ Frontend
 
 Frontend
 - `web/src/huiliu/cable/`: a cable drawn in SVG and moved by a small rope simulation (`rope.ts`,
-  `cable-engine.ts`, `cable-layer.tsx`). The loop stops when the cable hangs still, is scrolled away
-  or the page is hidden; with reduced motion it is drawn at rest and never animates.
+  `cable-engine.ts`, `cable-layer.tsx`). It can be dragged by its plugs, brushed with the pointer, and
+  sways when the page scrolls. The loop stops when the cable hangs still, is scrolled away or the page
+  is hidden; with reduced motion it is drawn at rest and never animates.
 - `web/src/huiliu/patch-bay.tsx`, `web/src/huiliu/patch-samples.ts`, `web/src/huiliu/relay-home.tsx`: the
   homepage is a patch bay. One cable runs from a client (cURL, Python, Node.js) to an endpoint (chat,
   images, models, Gemini native); where it is plugged decides the request shown and the sample reply
   that plays. Both ends are also radio groups, so the keyboard and screen readers reach every
   combination without dragging; a keyboard choice shows the finished state at once. The reply is
-  written in the page and labelled as a sample; nothing is sent. It replaces `relay-routing-demo.tsx`
-  and the three-tab quickstart.
+  written in the page and labelled as a sample; nothing is sent. The plugs are put back on their
+  sockets whenever the sockets move (resize, late font, language change). It replaces
+  `relay-routing-demo.tsx` and the three-tab quickstart.
 - `web/src/huiliu/cable/hanging-cable.tsx`, `web/src/huiliu/auth-shell.tsx`: the sign-in panel shows the
   same cable in place of the generated artwork (`web/public/banana-switch.webp` is removed).
 - `web/src/huiliu/console-shell.tsx`: the account console has a blue top bar and a separate tab row.
@@ -123,7 +125,9 @@ Frontend
   with a yellow cable (blue for the interface, yellow kept for the cable and the main action on the
   field), in light and dark. Parts placed on the field remap the theme tokens locally so upstream
   controls stay legible there.
-- `web/src/styles/index.css`, `web/package.json`: Martian Mono (OFL-1.1, variable, width axis) for API
-  paths and code.
+- `web/src/styles/index.css`, `web/package.json`, `THIRD-PARTY-LICENSES.md`: Martian Mono (OFL-1.1,
+  variable, width axis) for API paths and code.
+- `web/src/features/about/index.tsx`: the About header carries a `relay-about-header` class so it does
+  not draw a second rule above the license notice. The notice itself is unchanged.
 - `web/public/logo.png`, `web/public/favicon.ico`: the mark is the cable hanging between two sockets.
 - Locale files: strings for the above in all seven languages.

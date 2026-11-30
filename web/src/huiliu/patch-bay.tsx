@@ -62,7 +62,8 @@ export function PatchBay(props: { origin: string }) {
   const dragRef = useRef<{ end: CableEnd; near: string | null } | null>(null)
   const lastPointRef = useRef<Point | null>(null)
   const keyboardRef = useRef(false)
-  const placedRef = useRef(false)
+  const placedRef = useRef<[Point, Point] | null>(null)
+  const enteredRef = useRef(reduced)
   const selectionRef = useRef<[PatchClient, PatchEndpoint]>([client, endpoint])
 
   const labels: Record<PatchEndpoint, string> = {
@@ -118,20 +119,19 @@ export function PatchBay(props: { origin: string }) {
     }))
   }
 
-  // Keep the plugs in their sockets when the selection or the layout changes.
+  // Keep the plugs in their sockets when the selection changes.
   useLayoutEffect(() => {
     selectionRef.current = [client, endpoint]
     const a = socketCenter(client)
     const b = socketCenter(endpoint)
     if (!a || !b) return
-    if (placedRef.current) {
-      cableRef.current?.place(a, b, play.instant)
-      return
-    }
-    placedRef.current = true
-    cableRef.current?.place(a, b, true)
+    const first = placedRef.current === null
+    placedRef.current = [a, b]
+    cableRef.current?.place(a, b, first || play.instant)
     // Entrance: the far plug starts loose and is plugged in by the effect below.
-    if (!reduced) cableRef.current?.drop(1, { x: a.x + 54, y: a.y + 176 })
+    if (first && !reduced) {
+      cableRef.current?.drop(1, { x: a.x + 54, y: a.y + 176 })
+    }
     // `play.instant` belongs to the same update as the selection.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [client, endpoint])
@@ -140,29 +140,60 @@ export function PatchBay(props: { origin: string }) {
   useEffect(() => {
     if (reduced) return
     const entrance = window.setTimeout(() => {
+      enteredRef.current = true
       const [from, to] = selectionRef.current
       const a = socketCenter(from)
       const b = socketCenter(to)
-      if (a && b) cableRef.current?.place(a, b)
+      if (!a || !b) return
+      placedRef.current = [a, b]
+      cableRef.current?.place(a, b)
     }, 520)
     return () => window.clearTimeout(entrance)
   }, [reduced])
 
-  // The sockets move when the board reflows; the cable follows without a swing.
+  // The sockets move without the selection changing: the window is resized,
+  // the monospace font arrives late, or the language changes the labels. The
+  // cable follows without a swing whenever a socket is no longer where the
+  // plug was put.
   useEffect(() => {
     const board = boardRef.current
-    if (!board || typeof ResizeObserver === 'undefined') return
-    let width = board.clientWidth
-    const observer = new ResizeObserver(() => {
-      if (board.clientWidth === width) return
-      width = board.clientWidth
+    if (!board) return
+    const follow = () => {
+      const placed = placedRef.current
+      if (!placed || dragRef.current) return
       const [from, to] = selectionRef.current
       const a = socketCenter(from)
       const b = socketCenter(to)
-      if (a && b) cableRef.current?.place(a, b, true)
+      if (!a || !b) return
+      const drift =
+        Math.hypot(a.x - placed[0].x, a.y - placed[0].y) +
+        Math.hypot(b.x - placed[1].x, b.y - placed[1].y)
+      if (drift < 0.5) return
+      placedRef.current = [a, b]
+      cableRef.current?.place(a, b, true)
+      if (!enteredRef.current) {
+        cableRef.current?.drop(1, { x: a.x + 54, y: a.y + 176 })
+      }
+    }
+
+    let cancelled = false
+    document.fonts?.ready.then(() => {
+      if (!cancelled) follow()
     })
+    if (typeof ResizeObserver === 'undefined') {
+      return () => {
+        cancelled = true
+      }
+    }
+    const observer = new ResizeObserver(follow)
     observer.observe(board)
-    return () => observer.disconnect()
+    for (const column of board.querySelectorAll('.relay-jacks')) {
+      observer.observe(column)
+    }
+    return () => {
+      cancelled = true
+      observer.disconnect()
+    }
   }, [])
 
   // Scrolling moves the board; the cable lags behind it for a moment.
@@ -260,7 +291,10 @@ export function PatchBay(props: { origin: string }) {
       // back to the old one first.
       const a = socketCenter(drag.end === 0 ? drag.near : client)
       const b = socketCenter(drag.end === 1 ? drag.near : endpoint)
-      if (a && b) cableRef.current?.place(a, b)
+      if (a && b) {
+        placedRef.current = [a, b]
+        cableRef.current?.place(a, b)
+      }
       choose(drag.end, drag.near, false)
     }
     cableRef.current?.release(drag.end)
