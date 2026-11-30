@@ -194,6 +194,11 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
     text-align: right;
   }
 
+  /* A fixed width: the sockets stay put when the monospace font arrives. */
+  .relay-jacks-in {
+    width: min(23rem, 48%);
+  }
+
   .relay-jack {
     display: grid;
     align-items: center;
