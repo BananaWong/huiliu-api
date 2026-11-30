@@ -487,6 +487,12 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
     line-height: 1.1;
   }
 
+  /* The licence notice under the About header draws its own rule. */
+  .relay-about-header {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
   .relay-keys-onboarding {
     min-height: clamp(16rem, 45vh, 24rem);
     border-radius: 1rem;

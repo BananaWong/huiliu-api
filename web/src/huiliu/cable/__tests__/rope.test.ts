@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   createRope,
+  joltRope,
   pushRope,
   restLength,
   ropePath,
@@ -82,6 +83,22 @@ describe('pushRope', () => {
 
     expect(pushRope(rope, middle, { x: 0, y: -30 }, 26)).toBe(true)
     expect(stepRope(rope, A, B)).toBeGreaterThan(1)
+  })
+})
+
+describe('joltRope', () => {
+  it('sets the cable swinging and lets it return to where it hung', () => {
+    const rope = createRope(A, B)
+    settleRope(rope, A, B)
+    const lowest = Math.max(...rope.y)
+
+    joltRope(rope, { x: 0, y: 5 })
+    expect(stepRope(rope, A, B)).toBeGreaterThan(1)
+
+    settleRope(rope, A, B)
+    expect(ropePointAt(rope, 0)).toEqual(A)
+    expect(ropePointAt(rope, 1)).toEqual(B)
+    expect(Math.abs(Math.max(...rope.y) - lowest)).toBeLessThan(1)
   })
 })
 

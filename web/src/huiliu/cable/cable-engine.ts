@@ -4,6 +4,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 */
 import {
   createRope,
+  joltRope,
   pushRope,
   restLength,
   ropePath,
@@ -100,6 +101,13 @@ export class CableEngine {
   push(at: Point, delta: Point) {
     if (this.reduced) return
     if (pushRope(this.rope, at, delta, 26)) this.wake()
+  }
+
+  /** The page moved under the cable: it swings and settles. */
+  jolt(delta: Point) {
+    if (this.reduced || !this.visible) return
+    joltRope(this.rope, delta)
+    this.wake()
   }
 
   /** A light travels along the cable: 1 from the first plug to the second, -1 back. */

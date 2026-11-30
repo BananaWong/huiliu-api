@@ -165,6 +165,21 @@ export function PatchBay(props: { origin: string }) {
     return () => observer.disconnect()
   }, [])
 
+  // Scrolling moves the board; the cable lags behind it for a moment.
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const moved = window.scrollY - last
+      last = window.scrollY
+      cableRef.current?.jolt({
+        x: 0,
+        y: Math.min(Math.max(moved * 0.06, -5), 5),
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   // Play the sample reply: a pulse out, then one line back at a time.
   useEffect(() => {
     if (play.instant) {

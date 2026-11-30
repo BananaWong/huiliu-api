@@ -127,6 +127,16 @@ export function pushRope(
   return touched
 }
 
+/** Gives the whole cable a shove, as when the panel it hangs from is moved. */
+export function joltRope(rope: Rope, delta: Point) {
+  for (let i = 1; i < rope.count - 1; i++) {
+    // The middle swings most; the ends are held by the plugs.
+    const weight = Math.sin((Math.PI * i) / (rope.count - 1))
+    rope.px[i] -= delta.x * weight
+    rope.py[i] -= delta.y * weight
+  }
+}
+
 /** Position at `t` (0 at the first plug, 1 at the second) along the cable. */
 export function ropePointAt(rope: Rope, t: number): Point {
   const scaled = Math.min(Math.max(t, 0), 1) * (rope.count - 1)

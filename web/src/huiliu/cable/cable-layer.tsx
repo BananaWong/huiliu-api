@@ -21,6 +21,7 @@ export type CableHandle = {
   hold: (end: CableEnd, at: Point) => void
   release: (end: CableEnd) => void
   push: (at: Point, delta: Point) => void
+  jolt: (delta: Point) => void
   pulse: (direction: 1 | -1, duration: number) => void
 }
 
@@ -92,6 +93,7 @@ export function CableLayer(props: CableLayerProps) {
       hold: (end, at) => engineRef.current?.hold(end, at),
       release: (end) => engineRef.current?.release(end),
       push: (at, delta) => engineRef.current?.push(at, delta),
+      jolt: (delta) => engineRef.current?.jolt(delta),
       pulse: (direction, duration) =>
         engineRef.current?.pulse(direction, duration),
     }),

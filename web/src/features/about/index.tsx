@@ -34,7 +34,7 @@ function RelayAbout() {
   const { systemName, logo } = useSystemConfig()
 
   return (
-    <header className='relay-catalog-header mx-auto mt-6 mb-10 max-w-3xl space-y-4'>
+    <header className='relay-catalog-header relay-about-header mx-auto mt-6 mb-10 max-w-3xl space-y-4'>
       <img src={logo} className='size-12 rounded-xl' alt='' />
       <h1 className='relay-catalog-title'>{systemName}</h1>
       <p className='max-w-xl text-base leading-relaxed'>
