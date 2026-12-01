@@ -7832,6 +7832,16 @@
     "Ask an administrator for access, or sign in with another account.": "Попросите доступ у администратора или войдите под другой учётной записью.",
     "Something went wrong on this page": "На этой странице произошла ошибка",
     "Reload the page. If it keeps happening, try again later.": "Обновите страницу. Если ошибка повторяется, попробуйте позже.",
-    "The site is under maintenance": "Сайт на обслуживании"
+    "The site is under maintenance": "Сайт на обслуживании",
+    "Site pages": "Страницы сайта",
+    "About {{days}} days at the last day's rate": "Примерно на {{days}} дн. при расходе за последние сутки",
+    "{{number}} requests": "Запросов: {{number}}",
+    "Spent in total": "Всего потрачено",
+    "Connect to the API": "Подключение к API",
+    "Add balance before the first request.": "Пополните баланс перед первым запросом.",
+    "{{number}} in total": "Всего: {{number}}",
+    "Copy the sample request": "Скопировать пример запроса",
+    "Recent requests": "Последние запросы",
+    "No requests yet.": "Запросов пока нет."
   }
 }

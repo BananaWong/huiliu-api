@@ -7832,6 +7832,16 @@
     "Ask an administrator for access, or sign in with another account.": "Demandez l'accès à un administrateur, ou connectez-vous avec un autre compte.",
     "Something went wrong on this page": "Une erreur s'est produite sur cette page",
     "Reload the page. If it keeps happening, try again later.": "Rechargez la page. Si le problème persiste, réessayez plus tard.",
-    "The site is under maintenance": "Le site est en maintenance"
+    "The site is under maintenance": "Le site est en maintenance",
+    "Site pages": "Pages du site",
+    "About {{days}} days at the last day's rate": "Environ {{days}} jours au rythme des dernières 24 heures",
+    "{{number}} requests": "{{number}} requêtes",
+    "Spent in total": "Dépense totale",
+    "Connect to the API": "Connexion à l'API",
+    "Add balance before the first request.": "Ajoutez du solde avant la première requête.",
+    "{{number}} in total": "{{number}} au total",
+    "Copy the sample request": "Copier la requête d'exemple",
+    "Recent requests": "Requêtes récentes",
+    "No requests yet.": "Aucune requête pour le moment."
   }
 }

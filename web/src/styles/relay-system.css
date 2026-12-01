@@ -460,7 +460,10 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
   [data-sidebar='content']
-  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(:hover, [data-near]) {
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(
+    :hover,
+    [data-near]
+  ) {
   color: var(--relay-on-field);
   background-color: rgb(255 255 255 / 0.08);
 }
@@ -497,7 +500,10 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
   [data-sidebar='content']
-  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(:hover, [data-near])::after {
+  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(
+    :hover,
+    [data-near]
+  )::after {
   box-shadow:
     0 0 0 2px #ffffff,
     0 0 0 6px rgb(255 212 38 / 0.32);
@@ -507,7 +513,10 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
   [data-sidebar='content']
-  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button'])[data-active]:not([data-active='false']) {
+  :is(
+    [data-sidebar='menu-button'],
+    [data-sidebar='menu-sub-button']
+  )[data-active]:not([data-active='false']) {
   color: var(--relay-on-field);
   font-weight: 700;
   background-color: transparent;
@@ -520,7 +529,9 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
   border-color: rgb(255 255 255 / 0.16);
 }
 
-[data-theme-preset='huiliu'] [data-slot='sidebar'] :is(a, button):focus-visible {
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  :is(a, button):focus-visible {
   outline: 2px solid var(--relay-signal);
   outline-offset: 1px;
 }
@@ -914,4 +925,343 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 .relay-auth-form button[type='submit'] {
   height: 2.75rem;
   font-weight: 700;
+}
+
+/* ── Overview: the board ──────────────────────────────────────────────── */
+
+.relay-overview {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: 0.5rem 2rem;
+}
+
+/* Three meters on one plate, parted by hairlines. */
+.relay-meters {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1.1fr) repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--card);
+}
+
+.relay-meter {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.35rem 1.5rem 1.4rem;
+}
+
+.relay-meter + .relay-meter {
+  border-left: 1px solid var(--border);
+}
+
+.relay-meter h3 {
+  color: var(--muted-foreground);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.relay-meter-value {
+  margin-top: 0.55rem;
+  overflow: hidden;
+  font-family: var(--relay-mono);
+  font-stretch: 80%;
+  font-size: clamp(1.9rem, 1.2rem + 1.9vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.relay-meter-note {
+  margin-top: 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.86rem;
+}
+
+.relay-meter-note[data-low] {
+  color: var(--destructive);
+  font-weight: 600;
+}
+
+.relay-meter-plate [data-slot='button'] {
+  align-self: flex-start;
+  margin-top: 1.1rem;
+  padding-inline: 1.1rem;
+  font-weight: 700;
+}
+
+/* The last day, hour by hour. */
+.relay-meter-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 2.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.relay-meter-bars span {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 1px;
+  background: var(--primary);
+}
+
+.relay-meter-bars span[data-empty] {
+  background: var(--border);
+}
+
+.relay-overview-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* A panel is a title on an ink rule and what hangs under it: no box. */
+.relay-panel {
+  min-width: 0;
+}
+
+.relay-panel > h3,
+.relay-panel > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--foreground);
+}
+
+.relay-panel h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.relay-panel > header a,
+.relay-fact-more {
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.relay-panel > header a:hover,
+.relay-fact-more:hover {
+  text-decoration-color: currentColor;
+}
+
+.relay-panel-empty {
+  padding-block: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+}
+
+.relay-facts > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 3rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.relay-facts dt {
+  color: var(--muted-foreground);
+  font-size: 0.86rem;
+}
+
+.relay-facts dd {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+}
+
+.relay-facts code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+}
+
+.relay-fact-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.relay-fact-more {
+  margin-left: auto;
+}
+
+.relay-sample {
+  position: relative;
+  margin-top: 1rem;
+  border-radius: 0.75rem;
+  color: var(--relay-on-field);
+  background: var(--relay-field-deep);
+}
+
+.relay-sample pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow: auto;
+  font-size: 0.76rem;
+  line-height: 1.75;
+  tab-size: 2;
+}
+
+.relay-sample pre:focus-visible {
+  outline: 2px solid var(--relay-signal);
+  outline-offset: 2px;
+}
+
+.relay-sample [data-slot='button'] {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  color: var(--relay-on-field);
+  background: rgb(255 255 255 / 0.12);
+}
+
+.relay-first-steps {
+  counter-reset: relay-first;
+}
+
+.relay-first-steps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  counter-increment: relay-first;
+}
+
+.relay-first-steps p::before {
+  content: counter(relay-first);
+  margin-right: 0.75rem;
+  color: var(--primary);
+  font-family: var(--relay-mono);
+  font-weight: 700;
+}
+
+/* One lamp per model. */
+.relay-lamps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.relay-lamps code {
+  overflow: hidden;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.relay-lamps li > span:last-child {
+  color: var(--muted-foreground);
+}
+
+.relay-lamp {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--success) 20%, transparent);
+}
+
+.relay-lamps li[data-status='degraded'] .relay-lamp {
+  background: var(--warning);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--warning) 24%, transparent);
+}
+
+.relay-lamps li[data-status='unavailable'] .relay-lamp {
+  background: var(--destructive);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+}
+
+.relay-lamps li:not([data-status='normal']) > span:last-child {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.relay-row-flag {
+  margin-left: 0.6rem;
+  color: var(--destructive);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.relay-overview-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 899px) {
+  .relay-meters,
+  .relay-overview-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .relay-meter + .relay-meter {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}
+
+/* ── Tables stand open: an ink rule, hairlines, no box around them ────── */
+
+[data-theme-preset='huiliu'] .relay-table-frame {
+  border-width: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ── Icon tiles become plain marks ────────────────────────────────────── */
+
+/* The tinted square behind an icon is decoration; the tone stays on the
+   icon itself, where it means something (success, warning, failure). */
+[data-theme-preset='huiliu']
+  span[aria-hidden='true']:is(.size-5, .size-7, .size-8, .size-10):is(
+    .rounded-md,
+    .rounded-lg,
+    .rounded-xl
+  ):has(> svg:only-child) {
+  width: auto;
+  height: auto;
+  background-color: transparent;
+}
+
+/* ── Models & prices: one open board ──────────────────────────────────── */
+
+[data-theme-preset='huiliu'] .relay-prices > main > .bg-card {
+  padding: 0 0 0.75rem;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* The filters live behind this button at every width. */
+[data-theme-preset='huiliu'] .relay-prices [data-slot='button'].xl\:hidden {
+  display: inline-flex;
+}
+
+[data-theme-preset='huiliu'] .relay-prices [data-slot='table-cell'] .font-mono {
+  font-size: 0.95rem;
+  font-weight: 600;
 }

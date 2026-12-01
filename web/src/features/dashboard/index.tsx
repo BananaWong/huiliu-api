@@ -31,13 +31,13 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { OverviewBoard } from '@/huiliu/overview/overview-board'
 import { ROLE } from '@/lib/roles'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/auth-store'
 
 import { ModelsChartPreferences } from './components/models/models-chart-preferences'
 import { ModelsFilter } from './components/models/models-filter-dialog'
-import { OverviewDashboard } from './components/overview/overview-dashboard'
 import { DEFAULT_TIME_GRANULARITY } from './constants'
 import {
   buildDefaultDashboardFilters,
@@ -322,8 +322,9 @@ export function Dashboard() {
     ) : null
   const sectionActions = modelActions ?? flowActions
 
+  // huiliu: the fork's own overview (see HUILIU_CHANGES.md)
   if (activeSection === 'overview') {
-    return <OverviewDashboard />
+    return <OverviewBoard />
   }
 
   return (

@@ -7832,6 +7832,16 @@
     "Ask an administrator for access, or sign in with another account.": "可以請管理員開通權限，或換一個帳號登入。",
     "Something went wrong on this page": "這個頁面發生錯誤",
     "Reload the page. If it keeps happening, try again later.": "請重新整理頁面；如果仍然出錯，請稍後再試。",
-    "The site is under maintenance": "站點正在維護"
+    "The site is under maintenance": "站點正在維護",
+    "Site pages": "站點頁面",
+    "About {{days}} days at the last day's rate": "依近 24 小時的用量，約可用 {{days}} 天",
+    "{{number}} requests": "{{number}} 次請求",
+    "Spent in total": "累計消耗",
+    "Connect to the API": "接入",
+    "Add balance before the first request.": "發出第一個請求前先儲值。",
+    "{{number}} in total": "共 {{number}} 把",
+    "Copy the sample request": "複製範例請求",
+    "Recent requests": "最近的請求",
+    "No requests yet.": "還沒有請求。"
   }
 }

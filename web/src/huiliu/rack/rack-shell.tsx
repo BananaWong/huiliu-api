@@ -55,7 +55,7 @@ function SiteLinks() {
   if (links.length === 0) return null
 
   return (
-    <nav aria-label={t('Site')} className='relay-rail-site'>
+    <nav aria-label={t('Site pages')} className='relay-rail-site'>
       {links.map((link) =>
         link.external ? (
           <a

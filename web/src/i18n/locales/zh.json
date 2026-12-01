@@ -7832,6 +7832,16 @@
     "Ask an administrator for access, or sign in with another account.": "可以请管理员开通权限，或者换一个账号登录。",
     "Something went wrong on this page": "这个页面出错了",
     "Reload the page. If it keeps happening, try again later.": "请刷新页面；如果仍然出错，请稍后再试。",
-    "The site is under maintenance": "站点正在维护"
+    "The site is under maintenance": "站点正在维护",
+    "Site pages": "站点页面",
+    "About {{days}} days at the last day's rate": "按近 24 小时的用量，约可用 {{days}} 天",
+    "{{number}} requests": "{{number}} 次请求",
+    "Spent in total": "累计消耗",
+    "Connect to the API": "接入",
+    "Add balance before the first request.": "发第一个请求前先充值。",
+    "{{number}} in total": "共 {{number}} 把",
+    "Copy the sample request": "复制示例请求",
+    "Recent requests": "最近的请求",
+    "No requests yet.": "还没有请求。"
   }
 }

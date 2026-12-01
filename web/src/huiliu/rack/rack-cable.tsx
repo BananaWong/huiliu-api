@@ -20,8 +20,7 @@ const JACK_INSET = 20
 const SNAP_DISTANCE = 30
 
 const ACTIVE = "[data-active]:not([data-active='false'])"
-const JACK =
-  "a[data-sidebar='menu-button'], a[data-sidebar='menu-sub-button']"
+const JACK = "a[data-sidebar='menu-button'], a[data-sidebar='menu-sub-button']"
 
 function isShown(element: HTMLElement): boolean {
   return element.getClientRects().length > 0

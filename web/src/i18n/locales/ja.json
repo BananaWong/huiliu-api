@@ -7832,6 +7832,16 @@
     "Ask an administrator for access, or sign in with another account.": "管理者にアクセス権を依頼するか、別のアカウントでログインしてください。",
     "Something went wrong on this page": "このページでエラーが発生しました",
     "Reload the page. If it keeps happening, try again later.": "ページを再読み込みしてください。解決しない場合は、しばらくしてからもう一度お試しください。",
-    "The site is under maintenance": "サイトはメンテナンス中です"
+    "The site is under maintenance": "サイトはメンテナンス中です",
+    "Site pages": "サイトのページ",
+    "About {{days}} days at the last day's rate": "直近 24 時間のペースで約 {{days}} 日分",
+    "{{number}} requests": "{{number}} 件のリクエスト",
+    "Spent in total": "累計利用額",
+    "Connect to the API": "接続",
+    "Add balance before the first request.": "最初のリクエストの前に残高を追加してください。",
+    "{{number}} in total": "全 {{number}} 件",
+    "Copy the sample request": "サンプルリクエストをコピー",
+    "Recent requests": "最近のリクエスト",
+    "No requests yet.": "リクエストはまだありません。"
   }
 }

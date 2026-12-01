@@ -7832,6 +7832,16 @@
     "Ask an administrator for access, or sign in with another account.": "Hãy nhờ quản trị viên cấp quyền, hoặc đăng nhập bằng tài khoản khác.",
     "Something went wrong on this page": "Trang này đã gặp lỗi",
     "Reload the page. If it keeps happening, try again later.": "Hãy tải lại trang. Nếu lỗi vẫn xảy ra, hãy thử lại sau.",
-    "The site is under maintenance": "Trang đang được bảo trì"
+    "The site is under maintenance": "Trang đang được bảo trì",
+    "Site pages": "Các trang của trang web",
+    "About {{days}} days at the last day's rate": "Khoảng {{days}} ngày theo mức dùng 24 giờ qua",
+    "{{number}} requests": "{{number}} yêu cầu",
+    "Spent in total": "Tổng đã dùng",
+    "Connect to the API": "Kết nối API",
+    "Add balance before the first request.": "Hãy nạp số dư trước yêu cầu đầu tiên.",
+    "{{number}} in total": "Tổng cộng {{number}}",
+    "Copy the sample request": "Sao chép yêu cầu mẫu",
+    "Recent requests": "Yêu cầu gần đây",
+    "No requests yet.": "Chưa có yêu cầu nào."
   }
 }

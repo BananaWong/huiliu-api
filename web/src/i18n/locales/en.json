@@ -7832,6 +7832,16 @@
     "Ask an administrator for access, or sign in with another account.": "Ask an administrator for access, or sign in with another account.",
     "Something went wrong on this page": "Something went wrong on this page",
     "Reload the page. If it keeps happening, try again later.": "Reload the page. If it keeps happening, try again later.",
-    "The site is under maintenance": "The site is under maintenance"
+    "The site is under maintenance": "The site is under maintenance",
+    "Site pages": "Site pages",
+    "About {{days}} days at the last day's rate": "About {{days}} days at the last day's rate",
+    "{{number}} requests": "{{number}} requests",
+    "Spent in total": "Spent in total",
+    "Connect to the API": "Connect to the API",
+    "Add balance before the first request.": "Add balance before the first request.",
+    "{{number}} in total": "{{number}} in total",
+    "Copy the sample request": "Copy the sample request",
+    "Recent requests": "Recent requests",
+    "No requests yet.": "No requests yet."
   }
 }
