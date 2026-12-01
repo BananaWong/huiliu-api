@@ -18,11 +18,6 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { createFileRoute } from '@tanstack/react-router'
 
-import { ConfigDrawer } from '@/components/config-drawer'
-import { Header } from '@/components/layout'
-import { ProfileDropdown } from '@/components/profile-dropdown'
-import { Search } from '@/components/search'
-import { ThemeSwitch } from '@/components/theme-switch'
 import { ForbiddenError } from '@/features/errors/forbidden'
 import { GeneralError } from '@/features/errors/general-error'
 import { MaintenanceError } from '@/features/errors/maintenance-error'
@@ -45,19 +40,11 @@ function RouteComponent() {
   }
   const ErrorComponent = errorMap[error] || NotFoundError
 
+  // huiliu: the frame of signed-in pages already carries search, theme and
+  // the account menu, so this page no longer adds a toolbar of its own.
   return (
-    <>
-      <Header>
-        <Search />
-        <div className='ms-auto flex items-center md:space-x-4'>
-          <ThemeSwitch />
-          <ConfigDrawer />
-          <ProfileDropdown />
-        </div>
-      </Header>
-      <div className='flex-1 [&>div]:h-full'>
-        <ErrorComponent />
-      </div>
-    </>
+    <div className='flex-1 [&>div]:h-full'>
+      <ErrorComponent />
+    </div>
   )
 }

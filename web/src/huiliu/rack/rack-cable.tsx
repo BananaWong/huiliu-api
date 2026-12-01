@@ -1,0 +1,203 @@
+/*
+This file is part of a modified version of new-api (https://github.com/QuantumNous/new-api),
+licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md.
+*/
+import { useLocation } from '@tanstack/react-router'
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from 'react'
+
+import type { CableEnd } from '../cable/cable-engine'
+import { CableLayer, type CableHandle } from '../cable/cable-layer'
+import type { Point } from '../cable/rope'
+
+/** Distance from a jack's right edge to the centre of its socket (see relay-system.css). */
+const JACK_INSET = 20
+const SNAP_DISTANCE = 30
+
+const ACTIVE = "[data-active]:not([data-active='false'])"
+const JACK =
+  "a[data-sidebar='menu-button'], a[data-sidebar='menu-sub-button']"
+
+function isShown(element: HTMLElement): boolean {
+  return element.getClientRects().length > 0
+}
+
+/** Centre of the socket drawn at the right end of a navigation entry. */
+function socketOf(jack: HTMLElement): Point {
+  const box = jack.getBoundingClientRect()
+  return { x: box.right - JACK_INSET, y: box.top + box.height / 2 }
+}
+
+/** The entry of the page being shown, or the group it is folded into. */
+function activeJack(rail: HTMLElement): HTMLElement | null {
+  const marked = [
+    ...rail.querySelectorAll<HTMLElement>(
+      `[data-sidebar='menu-sub-button']${ACTIVE}, [data-sidebar='menu-button']${ACTIVE}`
+    ),
+  ]
+  const visible = marked.find(isShown)
+  if (visible) return visible
+  // Its group is folded: the plug sits on the group's own row.
+  for (const hidden of marked) {
+    const row = hidden
+      .closest("[data-sidebar='menu-sub']")
+      ?.closest("[data-sidebar='menu-item']")
+      ?.querySelector<HTMLElement>("[data-sidebar='menu-button']")
+    if (row && isShown(row)) return row
+  }
+  return null
+}
+
+/**
+ * The cable of the signed-in pages: plugged into the navigation entry of the
+ * page on show at one end and into the socket beside the page at the other.
+ * Changing page sends the plug to its new jack; the plug can also be carried to
+ * another jack by hand. It is decoration over ordinary links: with no jack to
+ * plug into (or no room for the rail) nothing is drawn.
+ */
+export function RackCable() {
+  const hostRef = useRef<HTMLDivElement>(null)
+  const cableRef = useRef<CableHandle>(null)
+  const placedRef = useRef<[Point, Point] | null>(null)
+  const heldRef = useRef(false)
+  const nearRef = useRef<HTMLElement | null>(null)
+  const [shown, setShown] = useState(false)
+  const href = useLocation({ select: (location) => location.href })
+
+  const parts = useCallback(() => {
+    const rack = hostRef.current?.parentElement
+    const rail = rack?.querySelector<HTMLElement>(
+      "[data-slot='sidebar-container']"
+    )
+    const socket = rack?.querySelector<HTMLElement>('.relay-rack-socket')
+    if (!rail || !socket || !isShown(rail) || !isShown(socket)) return null
+    return { rail, socket }
+  }, [])
+
+  /** Puts the plugs on their sockets. Returns whether the cable has a place. */
+  const follow = useCallback(
+    (instant: boolean) => {
+      const found = parts()
+      const jack = found && activeJack(found.rail)
+      if (!found || !jack) {
+        placedRef.current = null
+        setShown(false)
+        return
+      }
+      const frame = found.rail.getBoundingClientRect()
+      const from = socketOf(jack)
+      // A jack scrolled out of the rail keeps the cable at the rail's edge.
+      from.y = Math.min(Math.max(from.y, frame.top + 8), frame.bottom - 8)
+      const box = found.socket.getBoundingClientRect()
+      const to = { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+      const last = placedRef.current
+      const moved =
+        !last ||
+        Math.hypot(last[0].x - from.x, last[0].y - from.y) >= 0.5 ||
+        Math.hypot(last[1].x - to.x, last[1].y - to.y) >= 0.5
+      setShown(true)
+      if (!moved || heldRef.current) return
+      cableRef.current?.place(from, to, instant || !last)
+      placedRef.current = [from, to]
+    },
+    [parts]
+  )
+
+  // A new page: the plug travels to its jack.
+  useLayoutEffect(() => {
+    follow(false)
+  }, [href, follow])
+
+  // Anything that moves the jacks without changing the page: the rail
+  // scrolling, a group folding, the window resizing, a font arriving.
+  useLayoutEffect(() => {
+    const rack = hostRef.current?.parentElement
+    if (!rack) return
+    const settle = () => follow(true)
+    rack.addEventListener('scroll', settle, true)
+    window.addEventListener('resize', settle)
+    void document.fonts?.ready.then(settle)
+    let observer: ResizeObserver | undefined
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(settle)
+      observer.observe(rack)
+      for (const part of rack.querySelectorAll(
+        "[data-sidebar='content'], [data-sidebar='group'], .relay-rack-frame"
+      )) {
+        observer.observe(part)
+      }
+    }
+    return () => {
+      rack.removeEventListener('scroll', settle, true)
+      window.removeEventListener('resize', settle)
+      observer?.disconnect()
+    }
+  }, [follow, href])
+
+  const mark = (jack: HTMLElement | null) => {
+    if (nearRef.current === jack) return
+    nearRef.current?.removeAttribute('data-near')
+    jack?.setAttribute('data-near', '')
+    nearRef.current = jack
+  }
+
+  const nearestJack = (at: Point): HTMLElement | null => {
+    const found = parts()
+    if (!found) return null
+    let best: HTMLElement | null = null
+    let bestDistance = SNAP_DISTANCE
+    for (const jack of found.rail.querySelectorAll<HTMLElement>(JACK)) {
+      if (!isShown(jack)) continue
+      const socket = socketOf(jack)
+      const distance = Math.hypot(socket.x - at.x, socket.y - at.y)
+      if (distance <= bestDistance) {
+        best = jack
+        bestDistance = distance
+      }
+    }
+    return best
+  }
+
+  const letGo = () => {
+    if (!heldRef.current) return
+    heldRef.current = false
+    const target = nearRef.current
+    mark(null)
+    cableRef.current?.release(0)
+    // The jack is a link: following it changes the page, and the page change
+    // is what moves the plug.
+    if (target && !target.matches(ACTIVE)) target.click()
+  }
+
+  return (
+    <div
+      ref={hostRef}
+      className='relay-rack-cable'
+      hidden={!shown}
+      onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
+        if (!heldRef.current) return
+        const at = { x: event.clientX, y: event.clientY }
+        cableRef.current?.hold(0, at)
+        mark(nearestJack(at))
+      }}
+      onPointerUp={letGo}
+      onPointerCancel={letGo}
+    >
+      <CableLayer
+        ref={cableRef}
+        grip={15}
+        onPlugPointerDown={(end: CableEnd, event) => {
+          if (end !== 0 || event.button !== 0) return
+          event.preventDefault()
+          event.currentTarget.setPointerCapture?.(event.pointerId)
+          heldRef.current = true
+        }}
+      />
+    </div>
+  )
+}

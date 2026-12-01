@@ -48,18 +48,8 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 
   /* ── Bars ─────────────────────────────────────────────────────────── */
 
-  .relay-site-header,
-  .relay-console-rail {
+  .relay-site-header {
     border-color: rgb(255 255 255 / 0.14);
-  }
-
-  .relay-console-tabs {
-    background: var(--background);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .relay-console-nav {
-    scrollbar-width: none;
   }
 
   /* ── Home: the field ──────────────────────────────────────────────── */
@@ -672,19 +662,13 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
     border-radius: 999px;
   }
 
-  .relay-site-header a[aria-current='page']:not(.group),
-  .relay-console-nav a[aria-current='page'] {
+  .relay-site-header a[aria-current='page']:not(.group) {
     border-radius: 0;
   }
 
   .relay-site-header a[aria-current='page']:not(.group) {
     color: var(--relay-on-field);
     box-shadow: inset 0 -2px 0 var(--relay-signal);
-  }
-
-  .relay-console-nav a[aria-current='page'] {
-    color: var(--foreground);
-    box-shadow: inset 0 -2px 0 var(--primary);
   }
 
   .relay-footer > div {

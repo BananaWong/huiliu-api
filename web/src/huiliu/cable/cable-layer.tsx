@@ -30,6 +30,8 @@ export type CableHandle = {
 type CableLayerProps = {
   ref?: Ref<CableHandle>
   className?: string
+  /** Radius of the invisible area around a plug that takes the pointer. */
+  grip?: number
   onPlugPointerDown?: (end: CableEnd, event: PointerEvent<SVGGElement>) => void
 }
 
@@ -125,24 +127,26 @@ export function CableLayer(props: CableLayerProps) {
           className='relay-plug'
           onPointerDown={(event) => props.onPlugPointerDown?.(end, event)}
         >
-          <circle className='relay-plug-grip' r='26' />
-          <rect
-            className='relay-plug-pin'
-            x='-5'
-            y='-4.5'
-            width='14'
-            height='9'
-            rx='2'
-          />
-          <rect
-            className='relay-plug-boot'
-            x='6'
-            y='-11'
-            width='38'
-            height='22'
-            rx='8'
-          />
-          <path className='relay-plug-ridge' d='M18 -6V6M24 -6V6M30 -6V6' />
+          <circle className='relay-plug-grip' r={props.grip ?? 26} />
+          <g className='relay-plug-shape'>
+            <rect
+              className='relay-plug-pin'
+              x='-5'
+              y='-4.5'
+              width='14'
+              height='9'
+              rx='2'
+            />
+            <rect
+              className='relay-plug-boot'
+              x='6'
+              y='-11'
+              width='38'
+              height='22'
+              rx='8'
+            />
+            <path className='relay-plug-ridge' d='M18 -6V6M24 -6V6M30 -6V6' />
+          </g>
         </g>
       ))}
     </svg>

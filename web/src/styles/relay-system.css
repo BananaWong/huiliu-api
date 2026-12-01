@@ -200,14 +200,13 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 
 /* Anything placed on the blue field reads the theme tokens through this
    remap, so upstream buttons, switches and menus stay legible there. In the
-   `huiliu` preset the admin bar and sidebar (the chassis) and the balance
-   plate are field surfaces too. */
+   `huiliu` preset the rail of signed-in pages and the balance plate are
+   field surfaces too. */
 .relay-field,
 .relay-site-header,
-.relay-console-rail,
 .relay-auth-panel,
 [data-theme-preset='huiliu'] .relay-balance,
-[data-theme-preset='huiliu'] [data-slot='sidebar-wrapper'] > header.sticky,
+[data-theme-preset='huiliu'] .relay-rack-strip,
 [data-theme-preset='huiliu'] [data-slot='sidebar'] {
   --background: var(--relay-field);
   --foreground: var(--relay-on-field);
@@ -235,9 +234,6 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
   color: var(--relay-on-field);
 }
 
-/* ── Chassis: the admin bar and sidebar ───────────────────────────────── */
-
-[data-theme-preset='huiliu'] [data-slot='sidebar-wrapper'] > header.sticky,
 [data-theme-preset='huiliu'] .relay-balance {
   background-image: var(--relay-grain);
 }
@@ -252,46 +248,310 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
   background-color: rgb(255 255 255 / 0.1);
 }
 
-[data-theme-preset='huiliu']
-  :is(
-    [data-slot='sidebar-wrapper']:has([data-variant='inset']),
-    [data-slot='sidebar-inner']
-  ) {
+/* ── The rack: frame of every signed-in page ──────────────────────────── */
+
+/* A rail of jacks on the blue field, the page set into it as the work
+   surface, and one cable from the jack of the page on show to the socket
+   beside the page. There is no top bar. */
+
+.relay-rack-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  height: 100svh;
+}
+
+.relay-rack-frame {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.relay-rack-surface {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.relay-rack-socket,
+.relay-rack-cable[hidden] {
+  display: none;
+}
+
+.relay-rack-cable {
+  --relay-cable-width: 9px;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Only the end in the rail can be carried; the end at the page stays put. */
+.relay-rack-cable [data-cable-plug]:last-of-type {
+  pointer-events: none;
+}
+
+/* The rail starts at the top of the window: there is no bar above it. */
+.relay-rack {
+  --app-header-height: 0px;
+}
+
+/* Phones: the rail is a sheet, opened from this strip. */
+.relay-rack-strip {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .relay-rack-strip {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 0.4rem 0.75rem;
+  }
+}
+
+/* The plugs here are small, to sit on a line of the rail. */
+.relay-rack-cable .relay-plug-shape {
+  transform: scale(0.62);
+}
+
+.relay-rail-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.relay-rail-brand img {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.relay-rail-brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.relay-rail-site {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding-inline: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.relay-rail-site a {
+  color: var(--muted-foreground);
+  transition: color 150ms;
+}
+
+.relay-rail-site a:hover {
+  color: var(--foreground);
+}
+
+.relay-rail-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.relay-rail-tools > :last-child {
+  margin-left: auto;
+}
+
+[data-theme-preset='huiliu'] .relay-rack {
+  background-color: var(--relay-field);
   background-image: var(--relay-grain);
 }
 
-/* The work surface set into the chassis. */
-[data-theme-preset='huiliu'] [data-slot='sidebar-inset'] {
-  --tw-shadow:
-    0 0 0 1px rgb(4 18 77 / 0.55), 0 14px 34px -16px rgb(2 8 52 / 0.7);
+[data-theme-preset='huiliu'] .relay-rail {
+  border: 0;
 }
 
-/* The page you are on is the lit jack. */
+[data-theme-preset='huiliu'] .relay-rail,
+[data-theme-preset='huiliu'] .relay-rail [data-slot='sidebar-inner'] {
+  background-color: transparent;
+}
+
+/* The phone sheet has no field behind it. */
+[data-theme-preset='huiliu'] [data-slot='sidebar'][data-mobile='true'] {
+  background-color: var(--relay-field);
+  background-image: var(--relay-grain);
+}
+
+[data-theme-preset='huiliu'] .relay-rail-head {
+  gap: 0.9rem;
+  padding: 1.15rem 1rem 0.6rem;
+}
+
+[data-theme-preset='huiliu'] .relay-rail-search {
+  width: 100%;
+  flex: none;
+}
+
+[data-theme-preset='huiliu'] .relay-rail-foot {
+  gap: 0.7rem;
+  padding: 0.75rem 0.85rem 0.9rem;
+}
+
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
-  :is(
-    [data-slot='sidebar-menu-button'],
-    [data-slot='sidebar-menu-sub-button']
-  )[data-active]:not([data-active='false']) {
-  font-weight: 650;
+  :is([data-sidebar='group-label'], [data-slot='sidebar-group-label']) {
+  height: 1.9rem;
+  padding-inline: 0.85rem;
+  color: var(--relay-on-field-soft);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* A navigation entry is a labelled jack: no icon, a socket at the right. */
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  position: relative;
+  color: var(--relay-on-field-soft);
+  font-size: 0.92rem;
+  background-color: transparent;
+  transition:
+    color 150ms,
+    background-color 150ms;
 }
 
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
-  :is(
-    [data-slot='sidebar-menu-button'],
-    [data-slot='sidebar-menu-sub-button']
-  )[data-active]:not([data-active='false'])
-  > svg {
-  color: var(--relay-signal);
+  [data-sidebar='content']
+  [data-sidebar='menu-button'] {
+  height: 2.15rem;
+  padding-inline: 0.85rem 0.6rem;
 }
 
 [data-theme-preset='huiliu']
-  [data-slot='sidebar-wrapper']
-  > header.sticky
-  a[aria-current='page'] {
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-right: 2.5rem;
+}
+
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  [data-sidebar='menu-button']
+  > svg:first-child {
+  display: none;
+}
+
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(:hover, [data-near]) {
   color: var(--relay-on-field);
-  box-shadow: inset 0 -2px 0 var(--relay-signal);
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button'])::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--relay-socket);
+  box-shadow:
+    0 0 0 2px rgb(255 255 255 / 0.45),
+    inset 0 2px 0 rgb(0 0 0 / 0.35);
+  transition: box-shadow 150ms;
+}
+
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  a[data-sidebar='menu-sub-button']::after {
+  right: 15px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+}
+
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(:hover, [data-near])::after {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 6px rgb(255 212 38 / 0.32);
+}
+
+/* The page on show: its label lights up; the plug in its socket is the cable. */
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button'])[data-active]:not([data-active='false']) {
+  color: var(--relay-on-field);
+  font-weight: 700;
+  background-color: transparent;
+}
+
+[data-theme-preset='huiliu']
+  [data-slot='sidebar']
+  [data-sidebar='content']
+  [data-sidebar='menu-sub'] {
+  border-color: rgb(255 255 255 / 0.16);
+}
+
+[data-theme-preset='huiliu'] [data-slot='sidebar'] :is(a, button):focus-visible {
+  outline: 2px solid var(--relay-signal);
+  outline-offset: 1px;
+}
+
+@media (min-width: 768px) {
+  [data-theme-preset='huiliu'] .relay-rack-frame {
+    margin: 0.5rem 0.5rem 0.5rem 2.75rem;
+  }
+
+  [data-theme-preset='huiliu'] .relay-rack-surface {
+    border-radius: 0.875rem;
+    box-shadow:
+      0 0 0 1px rgb(4 18 77 / 0.55),
+      0 14px 34px -16px rgb(2 8 52 / 0.7);
+  }
+
+  /* Where the cable reaches the page: in the channel beside it. */
+  [data-theme-preset='huiliu'] .relay-rack-socket {
+    position: absolute;
+    top: 1.95rem;
+    left: -1.8rem;
+    z-index: 1;
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--relay-socket);
+    box-shadow:
+      0 0 0 2px rgb(255 255 255 / 0.55),
+      inset 0 2px 0 rgb(0 0 0 / 0.35);
+  }
 }
 
 /* ── Empty states: an open socket ─────────────────────────────────────── */

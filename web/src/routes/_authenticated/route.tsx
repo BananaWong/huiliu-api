@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { ConsoleLayout } from '@/huiliu/console-shell'
+import { RackLayout } from '@/huiliu/rack/rack-shell'
 import { resolveAuthentication } from '@/lib/auth-session'
 import { useAuthStore } from '@/stores/auth-store'
 
@@ -39,6 +39,6 @@ export const Route = createFileRoute('/_authenticated')({
       })
     }
   },
-  // huiliu: account pages use the fork shell, admin pages the upstream layout
-  component: ConsoleLayout,
+  // huiliu: every signed-in page uses the fork's frame (see HUILIU_CHANGES.md)
+  component: RackLayout,
 })
