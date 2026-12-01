@@ -239,7 +239,8 @@ Overview
   spend of the last 24 hours by hour and in total; the address, a key and a sample request (or, for
   an account without a key, the steps to take first); the state of the models; the latest requests.
   The operator's announcements, API list, FAQ and uptime panels are the upstream components and
-  appear when they have content, each as tall as what it holds. The upstream overview
+  appear when they have content, each as tall as what it holds. An amount too long for its meter at
+  the usual size is set smaller, so that the whole of it is shown. The upstream overview
   (`overview-dashboard.tsx`) is left in place, unmounted.
 
 Models & prices

@@ -4,7 +4,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 */
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { useMemo } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,21 @@ import { computeTimeRange } from '@/lib/time'
 import { useAuthStore } from '@/stores/auth-store'
 
 import { hourlySpend } from './hourly-spend'
+
+/**
+ * An amount of money. Its length goes to the styles, which set a long amount
+ * smaller so that the whole of it fits its meter.
+ */
+function Amount(props: { value: string }) {
+  return (
+    <p
+      className='relay-meter-value'
+      style={{ '--relay-chars': props.value.length } as CSSProperties}
+    >
+      {props.value}
+    </p>
+  )
+}
 
 function Bars(props: { hours: number[] }) {
   const peak = Math.max(...props.hours, 0)
@@ -98,7 +113,7 @@ export function Meters() {
     <section className='relay-meters' aria-label={t('Balance')}>
       <div className='relay-balance relay-meter relay-meter-plate'>
         <h3>{t('Balance')}</h3>
-        <p className='relay-meter-value'>{formatQuota(remaining)}</p>
+        <Amount value={formatQuota(remaining)} />
         <p className='relay-meter-note' data-low={remaining <= 0 || undefined}>
           {runway}
         </p>
@@ -114,7 +129,7 @@ export function Meters() {
 
       <div className='relay-meter'>
         <h3>{t('Last 24h usage')}</h3>
-        <p className='relay-meter-value'>{formatQuota(daySpend)}</p>
+        <Amount value={formatQuota(daySpend)} />
         <p className='relay-meter-note'>
           {t('{{number}} requests', {
             number: formatNumber(dayRequests, locale),
@@ -125,7 +140,7 @@ export function Meters() {
 
       <div className='relay-meter'>
         <h3>{t('Spent in total')}</h3>
-        <p className='relay-meter-value'>{formatQuota(used)}</p>
+        <Amount value={formatQuota(used)} />
         <p className='relay-meter-note'>
           {t('{{number}} requests', {
             number: formatNumber(requests, locale),
