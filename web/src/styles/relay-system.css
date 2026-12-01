@@ -445,7 +445,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
   [data-sidebar='content']
-  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  a[href]:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
   padding-right: 2.5rem;
 }
 
@@ -471,7 +471,10 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
   [data-sidebar='content']
-  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button'])::after {
+  a[href]:is(
+    [data-sidebar='menu-button'],
+    [data-sidebar='menu-sub-button']
+  )::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -490,7 +493,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
   [data-sidebar='content']
-  a[data-sidebar='menu-sub-button']::after {
+  a[href][data-sidebar='menu-sub-button']::after {
   right: 15px;
   width: 10px;
   height: 10px;
@@ -500,7 +503,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 [data-theme-preset='huiliu']
   [data-slot='sidebar']
   [data-sidebar='content']
-  a:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(
+  a[href]:is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):is(
     :hover,
     [data-near]
   )::after {

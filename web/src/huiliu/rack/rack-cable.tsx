@@ -20,7 +20,10 @@ const JACK_INSET = 20
 const SNAP_DISTANCE = 30
 
 const ACTIVE = "[data-active]:not([data-active='false'])"
-const JACK = "a[data-sidebar='menu-button'], a[data-sidebar='menu-sub-button']"
+// Entries that lead to a page. The chat list also holds entries that launch
+// an outside client; those are not jacks.
+const JACK =
+  "a[href][data-sidebar='menu-button'], a[href][data-sidebar='menu-sub-button']"
 
 function isShown(element: HTMLElement): boolean {
   return element.getClientRects().length > 0
