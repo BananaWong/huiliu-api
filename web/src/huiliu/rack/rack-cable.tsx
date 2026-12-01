@@ -26,7 +26,9 @@ const JACK =
   "a[href][data-sidebar='menu-button'], a[href][data-sidebar='menu-sub-button']"
 
 function isShown(element: HTMLElement): boolean {
-  return element.getClientRects().length > 0
+  if (element.getClientRects().length === 0) return false
+  const box = element.getBoundingClientRect()
+  return box.width > 0 && box.height > 0
 }
 
 /** Centre of the socket drawn at the right end of a navigation entry. */
@@ -144,10 +146,24 @@ export function RackCable() {
         observer.observe(part)
       }
     }
+    // A group that folds takes its entries out of the list when its
+    // animation ends, which changes no size: watch the list itself too.
+    let watcher: MutationObserver | undefined
+    const list = rack.querySelector("[data-slot='sidebar-container']")
+    if (list && typeof MutationObserver !== 'undefined') {
+      watcher = new MutationObserver(settle)
+      watcher.observe(list, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-active', 'data-open', 'hidden'],
+      })
+    }
     return () => {
       rack.removeEventListener('scroll', settle, true)
       window.removeEventListener('resize', settle)
       observer?.disconnect()
+      watcher?.disconnect()
     }
   }, [follow, href])
 
