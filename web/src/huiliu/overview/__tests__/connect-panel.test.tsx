@@ -109,7 +109,7 @@ describe('the connect panel of the overview', () => {
   it('shows the address, the key and a sample for an account that has a key', async () => {
     signIn(500_000)
     keysApi.getApiKeys.mockResolvedValue(
-      keyList([{ id: 3, name: 'demo', key: 'sk-A4x**********rkEj' }])
+      keyList([{ id: 3, name: 'demo', key: 'A4x**********rkEj' }])
     )
     showPanel('gpt-4o')
 
@@ -125,7 +125,7 @@ describe('the connect panel of the overview', () => {
   it('never puts the real key in the page', async () => {
     signIn(500_000)
     keysApi.getApiKeys.mockResolvedValue(
-      keyList([{ id: 3, name: 'demo', key: 'sk-A4x**********rkEj' }])
+      keyList([{ id: 3, name: 'demo', key: 'A4x**********rkEj' }])
     )
     showPanel()
 

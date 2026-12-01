@@ -131,7 +131,7 @@ export function ConnectPanel(props: ConnectPanelProps) {
             {key ? (
               <>
                 <span className='relay-fact-name'>{key.name}</span>
-                <code>{key.key}</code>
+                <code>{fullKey(key.key)}</code>
                 <Button
                   size='sm'
                   variant='ghost'

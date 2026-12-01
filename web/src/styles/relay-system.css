@@ -1236,12 +1236,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 
 /* The tinted square behind an icon is decoration; the tone stays on the
    icon itself, where it means something (success, warning, failure). */
-[data-theme-preset='huiliu']
-  span[aria-hidden='true']:is(.size-5, .size-7, .size-8, .size-10):is(
-    .rounded-md,
-    .rounded-lg,
-    .rounded-xl
-  ):has(> svg:only-child) {
+[data-theme-preset='huiliu'] [data-slot='icon-badge'] {
   width: auto;
   height: auto;
   background-color: transparent;
@@ -1270,5 +1265,27 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 @media (max-width: 639px) {
   [data-theme-preset='huiliu'] .relay-prices :is(th, td, col):nth-child(2) {
     display: none;
+  }
+}
+
+/* The rail has one form and does not fold away, so the sidebar and layout
+   choices of the theme drawer have nothing to act on here. */
+[data-theme-preset='huiliu']
+  [data-slot='sheet-content']
+  div:has(
+    > :is(
+      [aria-describedby='sidebar-description'],
+      [aria-describedby='layout-description']
+    )
+  ) {
+  display: none;
+}
+
+/* The drawer's content width choice applies to the work surface. */
+@media (min-width: 1280px) {
+  [data-theme-content-layout='centered'] .relay-rack-surface > * {
+    width: 100%;
+    max-width: var(--max-content-width, 1280px);
+    margin-inline: auto;
   }
 }

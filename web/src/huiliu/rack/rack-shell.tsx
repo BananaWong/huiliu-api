@@ -76,6 +76,13 @@ function SiteLinks() {
   )
 }
 
+/**
+ * The rail is the only way around, so it does not fold away on a wide screen:
+ * the keyboard shortcut and the layout choices of the theme drawer ask to
+ * close it and are not followed. On phones it is a sheet with its own state.
+ */
+function keepRailOpen() {}
+
 function Rack() {
   const { t } = useTranslation()
   const sidebar = useSidebarView()
@@ -94,7 +101,7 @@ function Rack() {
   )
 
   return (
-    <SidebarProvider defaultOpen className='relay-rack'>
+    <SidebarProvider open onOpenChange={keepRailOpen} className='relay-rack'>
       <SkipToMain />
       <Sidebar collapsible='offcanvas' variant='sidebar' className='relay-rail'>
         <SidebarHeader className='relay-rail-head'>
