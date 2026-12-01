@@ -197,3 +197,52 @@ Design of every page other than the homepage
 - `web/src/components/layout/components/public-header.tsx`: class hook on the sign-in link of the
   phone menu, drawn as the primary action.
 - Locale files: strings for the above in all seven languages.
+
+## 2026-12-01, third change: the frame of signed-in pages, the overview, the price board
+
+The pages still read as upstream with a new skin, because their skeleton was unchanged (a top bar,
+a sidebar of icons, an overview made of small cards). This change replaces the skeleton.
+
+Frame of signed-in pages
+- `web/src/huiliu/rack/rack-shell.tsx`, `web/src/routes/_authenticated/route.tsx`: every signed-in
+  page, account and admin alike, uses one frame: a rail of jacks on the blue field with the page set
+  into it. There is no top bar. Search, the links back to the public pages, notices, language, theme,
+  the theme drawer and the account menu sit on the rail; on phones the rail is a sheet opened from a
+  strip. The entries, their filtering by role and by the sidebar settings, the active check, the
+  folding groups, the chat list and the System Settings view with its back link are the upstream
+  navigation components (`NavGroup`, `SidebarViewHeader`, `useSidebarView`); the frame only arranges
+  and draws them. `web/src/huiliu/rack/rail-plan.ts` puts the account entries in one bank in a fixed
+  order and the admin entries in a second one. It replaces `console-shell.tsx` and `console-plan.ts`
+  (removed) and the use of the upstream `AuthenticatedLayout`, which is left in place.
+- `web/src/huiliu/rack/rack-cable.tsx`: a cable runs from the jack of the page on show to a socket
+  beside the page. Changing page sends the plug to its new jack and brings that entry into view; the
+  plug can also be carried to another jack, which follows that entry's link. It is decoration over
+  ordinary links: it sits behind an error boundary (`web/src/huiliu/quiet-boundary.tsx`) and is not
+  drawn when no entry belongs to the page or when there is no rail (phones, other presets).
+  `web/src/huiliu/cable/cable-layer.tsx`: the plug's grip radius is a prop and its shapes sit in one
+  group, so a caller can draw them smaller.
+- `web/src/routes/_authenticated/errors/$error.tsx`: no toolbar of its own any more; the frame
+  carries those controls.
+- `web/src/styles/relay-system.css`: rules of the rail (an entry is a label with a socket and no
+  icon), the work surface and the phone strip. The rules for the upstream admin bar are removed.
+
+Overview
+- `web/src/huiliu/overview/` (`overview-board.tsx`, `meters.tsx`, `connect-panel.tsx`),
+  `web/src/features/dashboard/index.tsx`: the Overview section renders the fork's own page: balance,
+  spend of the last 24 hours by hour and in total; the address, a key and a sample request (or, for
+  an account without a key, the steps to take first); the state of the models; the latest requests.
+  The operator's announcements, API list, FAQ and uptime panels are the upstream components and
+  appear when they have content. The upstream overview (`overview-dashboard.tsx`) is left in place,
+  unmounted.
+
+Models & prices
+- `web/src/features/pricing/hooks/use-filters.ts`: the price table is the default view; cards are
+  the alternative (`?view=card`). `web/src/features/pricing/index.tsx`: the filter column beside the
+  list is gone; the same filters open from the toolbar at every width.
+
+Tables and icons
+- `web/src/components/data-table/core/data-table-view.tsx`: class hook on the table frame. In the
+  `huiliu` preset tables stand open (no box around them), and the tinted squares behind icons are
+  removed (the tone stays on the icon).
+- Locale files: strings for the above in all seven languages.
+

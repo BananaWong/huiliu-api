@@ -65,6 +65,7 @@ export function RackCable() {
   const placedRef = useRef<[Point, Point] | null>(null)
   const heldRef = useRef(false)
   const nearRef = useRef<HTMLElement | null>(null)
+  const jackRef = useRef<HTMLElement | null>(null)
   const [shown, setShown] = useState(false)
   const href = useLocation({ select: (location) => location.href })
 
@@ -84,13 +85,18 @@ export function RackCable() {
       const found = parts()
       const jack = found && activeJack(found.rail)
       if (!found || !jack) {
+        jackRef.current = null
         placedRef.current = null
         setShown(false)
         return
       }
-      // On a new page the entry is brought into view; after that, a jack the
-      // visitor scrolls away keeps the cable at the edge of the list.
-      if (!instant) jack.scrollIntoView?.({ block: 'nearest' })
+      // The entry of a new page is brought into view, also when the list is
+      // drawn after the page; a jack the visitor then scrolls away keeps the
+      // cable at the edge of the list.
+      if (jackRef.current !== jack) {
+        jackRef.current = jack
+        jack.scrollIntoView?.({ block: 'nearest' })
+      }
       const list =
         jack.closest<HTMLElement>("[data-sidebar='content']") ?? found.rail
       const frame = list.getBoundingClientRect()
