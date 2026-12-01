@@ -231,13 +231,14 @@ Frame of signed-in pages
   icon), the work surface and the phone strip. The rules for the upstream admin bar are removed.
 
 Overview
-- `web/src/huiliu/overview/` (`overview-board.tsx`, `meters.tsx`, `connect-panel.tsx`),
+- `web/src/huiliu/overview/` (`overview-board.tsx`, `meters.tsx`, `connect-panel.tsx`,
+  `site-notes.tsx`),
   `web/src/features/dashboard/index.tsx`: the Overview section renders the fork's own page: balance,
   spend of the last 24 hours by hour and in total; the address, a key and a sample request (or, for
   an account without a key, the steps to take first); the state of the models; the latest requests.
   The operator's announcements, API list, FAQ and uptime panels are the upstream components and
-  appear when they have content. The upstream overview (`overview-dashboard.tsx`) is left in place,
-  unmounted.
+  appear when they have content, each as tall as what it holds. The upstream overview
+  (`overview-dashboard.tsx`) is left in place, unmounted.
 
 Models & prices
 - `web/src/features/pricing/hooks/use-filters.ts`: the price table is the default view; cards are
@@ -247,6 +248,6 @@ Models & prices
 Tables and icons
 - `web/src/components/data-table/core/data-table-view.tsx`: class hook on the table frame;
   `web/src/components/ui/icon-badge.tsx`: a `data-slot`. In the `huiliu` preset tables stand open (no
-  box around them), and the tinted squares behind icons are removed (the tone stays on the icon).
+  box around them), and the tinted squares behind icons are removed where the tile holds a single icon (the tone stays on the icon).
 - Locale files: strings for the above in all seven languages.
 
