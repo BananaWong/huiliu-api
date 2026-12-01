@@ -9,28 +9,13 @@ import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import { getUserQuotaDates } from '@/features/dashboard/api'
-import type { QuotaDataItem } from '@/features/dashboard/types'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatNumber, formatQuota } from '@/lib/format'
 import { requireServerSuccess } from '@/lib/server-error-message'
 import { computeTimeRange } from '@/lib/time'
 import { useAuthStore } from '@/stores/auth-store'
 
-const HOURS = 24
-
-/** Quota spent in each of the last 24 hours, oldest first. */
-export function hourlySpend(
-  items: QuotaDataItem[],
-  endTimestamp: number
-): number[] {
-  const hours = Array.from({ length: HOURS }, () => 0)
-  for (const item of items) {
-    const age = Math.floor((endTimestamp - item.created_at) / 3600)
-    if (age < 0 || age >= HOURS) continue
-    hours[HOURS - 1 - age] += Number(item.quota) || 0
-  }
-  return hours
-}
+import { hourlySpend } from './hourly-spend'
 
 function Bars(props: { hours: number[] }) {
   const peak = Math.max(...props.hours, 0)

@@ -1265,3 +1265,10 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
   font-size: 0.95rem;
   font-weight: 600;
 }
+
+/* Phones: the price sits right beside the model; the billing type gives way. */
+@media (max-width: 639px) {
+  [data-theme-preset='huiliu'] .relay-prices :is(th, td, col):nth-child(2) {
+    display: none;
+  }
+}

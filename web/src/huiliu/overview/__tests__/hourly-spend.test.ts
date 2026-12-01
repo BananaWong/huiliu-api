@@ -4,7 +4,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 */
 import { describe, expect, it } from 'vitest'
 
-import { hourlySpend } from '../meters'
+import { hourlySpend } from '../hourly-spend'
 
 const END = 1_800_000_000
 

@@ -88,9 +88,13 @@ export function RackCable() {
         setShown(false)
         return
       }
-      const frame = found.rail.getBoundingClientRect()
+      // On a new page the entry is brought into view; after that, a jack the
+      // visitor scrolls away keeps the cable at the edge of the list.
+      if (!instant) jack.scrollIntoView?.({ block: 'nearest' })
+      const list =
+        jack.closest<HTMLElement>("[data-sidebar='content']") ?? found.rail
+      const frame = list.getBoundingClientRect()
       const from = socketOf(jack)
-      // A jack scrolled out of the rail keeps the cable at the rail's edge.
       from.y = Math.min(Math.max(from.y, frame.top + 8), frame.bottom - 8)
       const box = found.socket.getBoundingClientRect()
       const to = { x: box.left + box.width / 2, y: box.top + box.height / 2 }

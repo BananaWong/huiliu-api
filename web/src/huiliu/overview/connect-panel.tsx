@@ -63,8 +63,9 @@ export function ConnectPanel(props: ConnectPanelProps) {
     setFetching(true)
     try {
       const result = requireServerSuccess(await fetchTokenKey(key.id))
-      if (result.data?.key)
+      if (result.data?.key) {
         await clipboard.copyToClipboard(fullKey(result.data.key))
+      }
     } catch (error) {
       handleServerError(error)
     } finally {
