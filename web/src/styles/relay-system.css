@@ -1238,8 +1238,9 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 /* ── Icon tiles become plain marks ────────────────────────────────────── */
 
 /* The tinted square behind an icon is decoration; the tone stays on the
-   icon itself, where it means something (success, warning, failure). */
-[data-theme-preset='huiliu'] [data-slot='icon-badge'] {
+   icon itself, where it means something (success, warning, failure). A tile
+   that holds anything other than one icon (a letter, a logo) keeps its box. */
+[data-theme-preset='huiliu'] [data-slot='icon-badge']:has(> svg:only-child) {
   width: auto;
   height: auto;
   background-color: transparent;
@@ -1291,4 +1292,16 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
     max-width: var(--max-content-width, 1280px);
     margin-inline: auto;
   }
+}
+
+/* The operator's panels were built for a grid of equal cards; here each is
+   as tall as what it holds, up to the height it used to have. */
+.relay-overview-notes {
+  align-items: start;
+}
+
+.relay-overview-notes
+  :is([data-slot='scroll-area'], [data-slot='scroll-area-viewport']) {
+  height: auto;
+  max-height: 18rem;
 }
