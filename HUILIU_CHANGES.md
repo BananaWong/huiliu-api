@@ -221,6 +221,10 @@ Frame of signed-in pages
   drawn when no entry belongs to the page or when there is no rail (phones, other presets).
   `web/src/huiliu/cable/cable-layer.tsx`: the plug's grip radius is a prop and its shapes sit in one
   group, so a caller can draw them smaller.
+  The rail does not fold away on a wide screen (the keyboard shortcut and the layout choices of the
+  theme drawer are not followed, and those two choices are hidden in the `huiliu` preset); the
+  drawer's content width choice applies to the work surface. Only entries that lead to a page are
+  jacks: the entries of the chat list that launch an outside client are not.
 - `web/src/routes/_authenticated/errors/$error.tsx`: no toolbar of its own any more; the frame
   carries those controls.
 - `web/src/styles/relay-system.css`: rules of the rail (an entry is a label with a socket and no
@@ -241,8 +245,8 @@ Models & prices
   list is gone; the same filters open from the toolbar at every width.
 
 Tables and icons
-- `web/src/components/data-table/core/data-table-view.tsx`: class hook on the table frame. In the
-  `huiliu` preset tables stand open (no box around them), and the tinted squares behind icons are
-  removed (the tone stays on the icon).
+- `web/src/components/data-table/core/data-table-view.tsx`: class hook on the table frame;
+  `web/src/components/ui/icon-badge.tsx`: a `data-slot`. In the `huiliu` preset tables stand open (no
+  box around them), and the tinted squares behind icons are removed (the tone stays on the icon).
 - Locale files: strings for the above in all seven languages.
 
