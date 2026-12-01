@@ -37,32 +37,22 @@ function socketOf(jack: HTMLElement): Point {
   return { x: box.right - JACK_INSET, y: box.top + box.height / 2 }
 }
 
-/** The entry of the page being shown, or the group it is folded into. */
+/** The entry of the page being shown, while it is in the list. */
 function activeJack(rail: HTMLElement): HTMLElement | null {
-  const marked = [
-    ...rail.querySelectorAll<HTMLElement>(
-      `[data-sidebar='menu-sub-button']${ACTIVE}, [data-sidebar='menu-button']${ACTIVE}`
-    ),
-  ]
-  const visible = marked.find(isShown)
-  if (visible) return visible
-  // Its group is folded: the plug sits on the group's own row.
-  for (const hidden of marked) {
-    const row = hidden
-      .closest("[data-sidebar='menu-sub']")
-      ?.closest("[data-sidebar='menu-item']")
-      ?.querySelector<HTMLElement>("[data-sidebar='menu-button']")
-    if (row && isShown(row)) return row
-  }
-  return null
+  const marked = rail.querySelectorAll<HTMLElement>(
+    `[data-sidebar='menu-sub-button']${ACTIVE}, [data-sidebar='menu-button']${ACTIVE}`
+  )
+  return [...marked].find(isShown) ?? null
 }
 
 /**
  * The cable of the signed-in pages: plugged into the navigation entry of the
  * page on show at one end and into the socket beside the page at the other.
  * Changing page sends the plug to its new jack; the plug can also be carried to
- * another jack by hand. It is decoration over ordinary links: with no jack to
- * plug into (or no room for the rail) nothing is drawn.
+ * another jack by hand. When the group of the page on show is folded, its
+ * entries leave the list and the plug rests on the group's own row. It is
+ * decoration over ordinary links: with no jack to plug into (or no room for
+ * the rail) nothing is drawn.
  */
 export function RackCable() {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -71,6 +61,9 @@ export function RackCable() {
   const heldRef = useRef(false)
   const nearRef = useRef<HTMLElement | null>(null)
   const jackRef = useRef<HTMLElement | null>(null)
+  // The row of the group the jack sits in, and the page it was plugged in for.
+  const groupRef = useRef<{ row: HTMLElement; href: string } | null>(null)
+  const pressRef = useRef<Point | null>(null)
   const [shown, setShown] = useState(false)
   const href = useLocation({ select: (location) => location.href })
 
@@ -88,7 +81,22 @@ export function RackCable() {
   const follow = useCallback(
     (instant: boolean) => {
       const found = parts()
-      const jack = found && activeJack(found.rail)
+      let jack = found && activeJack(found.rail)
+      if (jack) {
+        const row = jack
+          .closest("[data-sidebar='menu-sub']")
+          ?.closest("[data-sidebar='menu-item']")
+          ?.querySelector<HTMLElement>("[data-sidebar='menu-button']")
+        groupRef.current = row ? { row, href } : null
+      } else if (
+        found &&
+        groupRef.current?.href === href &&
+        groupRef.current.row.isConnected &&
+        isShown(groupRef.current.row)
+      ) {
+        // The group was folded over the jack: the plug moves to its row.
+        jack = groupRef.current.row
+      }
       if (!found || !jack) {
         jackRef.current = null
         placedRef.current = null
@@ -98,7 +106,8 @@ export function RackCable() {
       // The entry of a new page is brought into view, also when the list is
       // drawn after the page; a jack the visitor then scrolls away keeps the
       // cable at the edge of the list.
-      if (jackRef.current !== jack) {
+      const hop = jackRef.current !== jack
+      if (hop) {
         jackRef.current = jack
         jack.scrollIntoView?.({ block: 'nearest' })
       }
@@ -116,10 +125,12 @@ export function RackCable() {
         Math.hypot(last[1].x - to.x, last[1].y - to.y) >= 0.5
       setShown(true)
       if (!moved || heldRef.current) return
-      cableRef.current?.place(from, to, instant || !last)
+      // Following a jack that moves is done at once; a plug that changes
+      // jack travels there.
+      cableRef.current?.place(from, to, (instant && !hop) || !last)
       placedRef.current = [from, to]
     },
-    [parts]
+    [parts, href]
   )
 
   // A new page: the plug travels to its jack.
@@ -195,11 +206,20 @@ export function RackCable() {
     if (!heldRef.current) return
     heldRef.current = false
     const target = nearRef.current
+    const pressed = pressRef.current !== null
+    pressRef.current = null
     mark(null)
     cableRef.current?.release(0)
     // The jack is a link: following it changes the page, and the page change
     // is what moves the plug.
-    if (target && !target.matches(ACTIVE)) target.click()
+    if (target && !target.matches(ACTIVE)) {
+      target.click()
+      return
+    }
+    // A plug resting on a folded group covers the row's own control: a press
+    // on it, without carrying it away, opens the group like the row would.
+    const row = groupRef.current?.row
+    if (pressed && row && jackRef.current === row) row.click()
   }
 
   return (
@@ -210,6 +230,10 @@ export function RackCable() {
       onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
         if (!heldRef.current) return
         const at = { x: event.clientX, y: event.clientY }
+        const from = pressRef.current
+        if (from && Math.hypot(at.x - from.x, at.y - from.y) > 4) {
+          pressRef.current = null
+        }
         cableRef.current?.hold(0, at)
         mark(nearestJack(at))
       }}
@@ -224,6 +248,7 @@ export function RackCable() {
           event.preventDefault()
           event.currentTarget.setPointerCapture?.(event.pointerId)
           heldRef.current = true
+          pressRef.current = { x: event.clientX, y: event.clientY }
         }}
       />
     </div>

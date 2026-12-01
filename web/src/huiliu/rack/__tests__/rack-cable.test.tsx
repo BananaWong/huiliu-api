@@ -9,7 +9,8 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { RackCable } from '../rack-cable'
@@ -114,6 +115,74 @@ async function showRack(options: {
   return { cable, railPlug: plugs[0], pagePlug: plugs[1] }
 }
 
+/** A rail whose only entry sits in a group that folds, as on the settings pages. */
+function FoldingRail() {
+  const [open, setOpen] = useState(true)
+  return (
+    <div data-slot='sidebar-container'>
+      <ul>
+        <li data-sidebar='menu-item'>
+          <button
+            type='button'
+            data-sidebar='menu-button'
+            data-row={0}
+            onClick={() => setOpen((value) => !value)}
+          >
+            Settings
+          </button>
+          {open && (
+            <ul data-sidebar='menu-sub'>
+              <li>
+                <a
+                  href='#site'
+                  data-sidebar='menu-sub-button'
+                  data-row={1}
+                  data-active=''
+                >
+                  Site
+                </a>
+              </li>
+            </ul>
+          )}
+        </li>
+      </ul>
+    </div>
+  )
+}
+
+async function showFoldingRack() {
+  layOut()
+  const root = createRootRoute()
+  const router = createRouter({
+    routeTree: root.addChildren([
+      createRoute({
+        getParentRoute: () => root,
+        path: '/',
+        component: () => (
+          <div>
+            <FoldingRail />
+            <span className='relay-rack-socket' />
+            <RackCable />
+          </div>
+        ),
+      }),
+    ]),
+    history: createMemoryHistory({ initialEntries: ['/'] }),
+  })
+  const view = render(<RouterProvider router={router} />)
+  await screen.findByText('Site')
+  const cable = view.container.querySelector('.relay-rack-cable')
+  const plugs = view.container.querySelectorAll('[data-cable-plug]')
+  if (!cable || plugs.length !== 2) throw new Error('the cable was not drawn')
+  return { cable, railPlug: plugs[0] }
+}
+
+/** Where the engine puts a plug whose socket is the one of this row. */
+function plugAtRow(row: number) {
+  const socket = socketOfRow(row)
+  return `translate(${socket.clientX.toFixed(1)} ${socket.clientY.toFixed(1)})`
+}
+
 describe('the cable of signed-in pages', () => {
   it('is shown while the page on show has an entry in the rail', async () => {
     const rack = await showRack({ active: 1, onFollow: () => {} })
@@ -168,6 +237,65 @@ describe('the cable of signed-in pages', () => {
     fireEvent.pointerUp(rack.cable, { pointerId: 1, ...socketOfRow(1) })
 
     expect(onFollow).not.toHaveBeenCalled()
+  })
+
+  it("rests on the group's row when the group of the page on show is folded", async () => {
+    const rack = await showFoldingRack()
+    expect(rack.railPlug.getAttribute('transform')).toContain(plugAtRow(1))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+
+    await waitFor(() =>
+      expect(rack.railPlug.getAttribute('transform')).toContain(plugAtRow(0))
+    )
+    expect(screen.queryByText('Site')).not.toBeInTheDocument()
+    expect(rack.cable).not.toHaveAttribute('hidden')
+  })
+
+  it('opens a folded group again when the plug resting on it is pressed', async () => {
+    const rack = await showFoldingRack()
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    await waitFor(() =>
+      expect(rack.railPlug.getAttribute('transform')).toContain(plugAtRow(0))
+    )
+
+    fireEvent.pointerDown(rack.railPlug, {
+      button: 0,
+      pointerId: 1,
+      ...socketOfRow(0),
+    })
+    fireEvent.pointerUp(rack.cable, { pointerId: 1, ...socketOfRow(0) })
+
+    expect(await screen.findByText('Site')).toBeVisible()
+    await waitFor(() =>
+      expect(rack.railPlug.getAttribute('transform')).toContain(plugAtRow(1))
+    )
+  })
+
+  it('leaves a folded group folded when its plug is carried away and dropped', async () => {
+    const rack = await showFoldingRack()
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    await waitFor(() =>
+      expect(rack.railPlug.getAttribute('transform')).toContain(plugAtRow(0))
+    )
+
+    fireEvent.pointerDown(rack.railPlug, {
+      button: 0,
+      pointerId: 1,
+      ...socketOfRow(0),
+    })
+    fireEvent.pointerMove(rack.cable, {
+      pointerId: 1,
+      clientX: 600,
+      clientY: 500,
+    })
+    fireEvent.pointerUp(rack.cable, {
+      pointerId: 1,
+      clientX: 600,
+      clientY: 500,
+    })
+
+    expect(screen.queryByText('Site')).not.toBeInTheDocument()
   })
 
   it('cannot be carried by the end that sits at the page', async () => {

@@ -225,6 +225,8 @@ Frame of signed-in pages
   theme drawer are not followed, and those two choices are hidden in the `huiliu` preset); the
   drawer's content width choice applies to the work surface. Only entries that lead to a page are
   jacks: the entries of the chat list that launch an outside client are not.
+  When the group of the page on show is folded, the plug moves to the group's own row; a press on
+  the plug there opens the group again.
 - `web/src/routes/_authenticated/errors/$error.tsx`: no toolbar of its own any more; the frame
   carries those controls.
 - `web/src/styles/relay-system.css`: rules of the rail (an entry is a label with a socket and no
