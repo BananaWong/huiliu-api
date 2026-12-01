@@ -6,8 +6,8 @@ The original license, NOTICE, copyright headers and Go module paths are kept unc
 
 Frontend design and development by New API contributors. The upstream project is at
 https://github.com/QuantumNous/new-api . The modifications listed below were made by
-the operator of this fork, starting 2026-11-26. The About page of the running site
-links to the exact source commit it was built from.
+the operator of this fork, starting 2026-11-26. The Copyright & licenses page of the
+running site (`/copyright`) links to the exact source commit it was built from.
 
 ## 2026-11-26
 
@@ -130,4 +130,68 @@ Frontend
 - `web/src/features/about/index.tsx`: the About header carries a `relay-about-header` class so it does
   not draw a second rule above the license notice. The notice itself is unchanged.
 - `web/public/logo.png`, `web/public/favicon.ico`: the mark is the cable hanging between two sockets.
+- Locale files: strings for the above in all seven languages.
+- `web/src/styles/relay.css`: the endpoint sockets of the patch bay have a fixed width, so a late
+  monospace font does not move them; below 1200px the hint sits under the board instead of between
+  the two columns.
+
+## 2026-12-01, second change: the rest of the site
+
+Copyright and licensing
+- `web/src/huiliu/copyright-page.tsx`, `web/src/routes/copyright/index.tsx`: a Copyright & licenses
+  page at `/copyright`, open to everyone and rendered by code. It carries the attribution sentence
+  required by NOTICE word for word, the link to the upstream project and its copyright line, the
+  attribution line the footer used to show, the license with its no-warranty statement, the source of
+  the running build pinned to its commit, this file, NOTICE, the third-party licenses and the fonts.
+- `web/src/huiliu/copyright-link.tsx`: the link to that page. It is rendered by
+  `web/src/components/layout/components/footer.tsx` (also when site settings supply a custom footer),
+  by the sign-in frame (`web/src/huiliu/auth-shell.tsx`) and by the account menu
+  (`web/src/components/profile-dropdown.tsx`).
+- `web/src/components/layout/components/footer.tsx`: `ProjectAttribution` is exported and shown on the
+  Copyright & licenses page; the footer shows the link instead.
+  `web/src/components/layout/components/public-layout.tsx`: every public page ends with the footer
+  (it used to be on the homepage only). `web/src/features/about/index.tsx`: the license notice moved to
+  the new page (`web/src/huiliu/license-notice.tsx` is removed).
+- LICENSE, NOTICE, the copyright headers and the locale keys of the attribution are unchanged.
+
+Version and update check
+- `web/src/components/layout/components/app-header.tsx`, `public-header.tsx`: the version label and the
+  "System updates" dialog are no longer shown in the headers.
+  `web/src/features/system-settings/maintenance/update-checker-section.tsx`: System maintenance shows
+  the running version and the start time without the update check. The check compared this fork's
+  version names against upstream release tags. `web/src/features/system-update/` is left in place,
+  unmounted.
+
+Design of every page other than the homepage
+- `web/src/styles/relay-system.css` (new): white plates with ink hairlines and no shadows; controls
+  (buttons, inputs, selects, tabs) have round ends, set by giving them their own `--radius`, so joined
+  groups keep their flat inner edges; floating parts (dialogs, sheets, menus) have an ink edge and a
+  blue shadow over a blue-tinted backdrop; table headers end on an ink rule and the row under the
+  pointer carries a yellow mark; empty states draw their icon in a socket. The rules address upstream
+  components through `data-slot`, are unlayered so they win over utility classes, and apply only to the
+  `huiliu` preset.
+- `web/src/styles/theme-presets.css`: the `huiliu` preset declares every surface token itself and opts
+  out of the semantic surface bridge. The sidebar tokens are the blue field, so the admin sidebar and
+  bar form a blue chassis around the work surface. Pale surfaces take their hue from `--relay-cool`:
+  written as hex, or converted to `lab()` by the build, a colour this close to grey loses its hue in
+  `color-mix(in oklch, …)` and two of them mix to pink (seen on hovered table rows). Table tokens are
+  declared in the preset, so they follow it in dark mode. Latin text uses Public Sans and code uses
+  Martian Mono.
+- `web/src/components/layout/components/section-page-layout.tsx`: class hooks on the page head and
+  title (heavy title on an ink rule; the title keeps its width and the actions wrap).
+- `web/src/features/dashboard/components/overview/summary-cards.tsx`: class hook on the balance
+  panel, which is set on the blue field.
+- `web/src/huiliu/fault-page.tsx`, `web/src/features/errors/*.tsx`: the 401, 403, 404, 500 and 503
+  pages state the problem in a heading, say what to do next and show the cable out of its socket. The
+  drawing on the 401, 403, 500 and 503 pages is static and loads nothing. The link to the upstream
+  issue tracker on the 500 page and the button without an action on the 503 page are removed.
+- `web/src/huiliu/cable/loose-cable.tsx`, `rope.ts`, `cable-engine.ts`, `cable-layer.tsx`: on the 404
+  page the cable is plugged into the address that led nowhere and hangs loose at the other end (the
+  rope simulation gained a free end). Dropping the plug on the Home socket goes home; the socket is
+  also a link and the page has ordinary buttons, so nothing depends on dragging. The cable is now drawn
+  up to the plug's boot, so the pin shows on its own.
+- `web/src/huiliu/signal-loader.tsx`, `web/src/components/loading-state.tsx`,
+  `web/src/components/navigation-progress.tsx`: waiting is a signal travelling along a line; the
+  navigation progress bar is yellow in the `huiliu` preset.
+- `web/src/huiliu/auth-shell.tsx`: larger title and taller fields on the sign-in and sign-up forms.
 - Locale files: strings for the above in all seven languages.

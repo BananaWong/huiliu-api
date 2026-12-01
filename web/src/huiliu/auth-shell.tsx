@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
 
 import { HangingCable } from './cable/hanging-cable'
+import { CopyrightLink } from './copyright-link'
 
 type AuthShellProps = {
   children: React.ReactNode
@@ -68,8 +69,11 @@ export function AuthShell(props: AuthShellProps) {
             )}
           </p>
         </div>
-        <p className='text-muted-foreground text-sm'>
-          © {year} {systemName}
+        <p className='text-muted-foreground flex flex-wrap gap-x-5 gap-y-1 text-sm'>
+          <span>
+            © {year} {systemName}
+          </span>
+          <CopyrightLink />
         </p>
       </aside>
 
@@ -85,8 +89,13 @@ export function AuthShell(props: AuthShellProps) {
           </Link>
         </div>
         <div className='flex flex-1 items-center justify-center px-4 pb-12 sm:px-8'>
-          <div className='w-full max-w-[420px] space-y-2'>{props.children}</div>
+          <div className='relay-auth-form w-full max-w-[420px] space-y-2'>
+            {props.children}
+          </div>
         </div>
+        <p className='text-muted-foreground px-4 pb-6 text-center text-sm lg:hidden'>
+          <CopyrightLink />
+        </p>
       </main>
     </div>
   )

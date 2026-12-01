@@ -17,6 +17,8 @@ import type { Point } from './rope'
 
 export type CableHandle = {
   place: (a: Point, b: Point, instant?: boolean) => void
+  hang: (a: Point, length: number, from?: Point) => void
+  plug: (b: Point) => void
   drop: (end: CableEnd, at: Point) => void
   hold: (end: CableEnd, at: Point) => void
   release: (end: CableEnd) => void
@@ -89,6 +91,8 @@ export function CableLayer(props: CableLayerProps) {
     props.ref,
     () => ({
       place: (a, b, instant) => engineRef.current?.place(a, b, instant),
+      hang: (a, length, from) => engineRef.current?.hang(a, length, from),
+      plug: (b) => engineRef.current?.plug(b),
       drop: (end, at) => engineRef.current?.drop(end, at),
       hold: (end, at) => engineRef.current?.hold(end, at),
       release: (end) => engineRef.current?.release(end),

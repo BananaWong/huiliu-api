@@ -23,7 +23,6 @@ import { PublicLayout } from '@/components/layout'
 import { RichContent } from '@/components/rich-content'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
-import { LicenseNotice } from '@/huiliu/license-notice'
 import { isHttpUrl, isLikelyHtml } from '@/lib/content-format'
 import { requireServerSuccess } from '@/lib/server-error-message'
 
@@ -34,7 +33,7 @@ function RelayAbout() {
   const { systemName, logo } = useSystemConfig()
 
   return (
-    <header className='relay-catalog-header relay-about-header mx-auto mt-6 mb-10 max-w-3xl space-y-4'>
+    <header className='relay-catalog-header mx-auto mt-6 mb-10 max-w-3xl space-y-4'>
       <img src={logo} className='size-12 rounded-xl' alt='' />
       <h1 className='relay-catalog-title'>{systemName}</h1>
       <p className='max-w-xl text-base leading-relaxed'>
@@ -75,7 +74,6 @@ export function About() {
     return (
       <PublicLayout>
         <RelayAbout />
-        <LicenseNotice />
       </PublicLayout>
     )
   }
@@ -89,7 +87,6 @@ export function About() {
           title={t('About')}
           sandbox='allow-forms allow-popups allow-popups-to-escape-sandbox allow-scripts'
         />
-        <LicenseNotice />
       </PublicLayout>
     )
   }
@@ -103,7 +100,6 @@ export function About() {
           content={rawContent}
           className='prose-neutral dark:prose-invert max-w-none'
         />
-        <LicenseNotice />
       </PublicLayout>
     )
   }
@@ -117,7 +113,6 @@ export function About() {
           className='prose-neutral dark:prose-invert max-w-none'
         />
       </div>
-      <LicenseNotice />
     </PublicLayout>
   )
 }

@@ -7812,6 +7812,26 @@
     "Drag a plug to another socket, or pick one from the lists.": "プラグを別のソケットへドラッグするか、リストから選んでください。",
     "This reply is a sample. Nothing is sent from this page.": "これはサンプルの応答です。このページからリクエストは送信されません。",
     "The line is connected.": "回線がつながりました。",
-    "Images": "画像"
+    "Images": "画像",
+    "Copyright & licenses": "著作権とライセンス",
+    "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.": "このサイトは、オープンソースプロジェクト new-api の改変版で動作しています。このページには、著作権者、ライセンス、ソースコードの入手先を記載しています。",
+    "Attribution": "帰属表示",
+    "The software is provided under this license, without warranty of any kind.": "本ソフトウェアはこのライセンスに基づいて提供され、いかなる保証もありません。",
+    "Running build": "稼働中のビルド",
+    "Every modification made for this site, listed by date.": "このサイトのために行ったすべての変更を、日付順に記載しています。",
+    "Additional terms and third-party notices": "追加条項と第三者の通知",
+    "Fonts": "フォント",
+    "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.": "Public Sans、Martian Mono、Lora は SIL Open Font License 1.1 に基づいて使用しています。",
+    "This site": "このサイト",
+    "The site name, logo and page copy belong to the operator of this site.": "サイト名、ロゴ、ページの文章は、このサイトの運営者に帰属します。",
+    "This address is not connected to a page": "このアドレスはどのページにもつながっていません",
+    "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.": "リンクの入力ミスか、ページが移動した可能性があります。プラグを「ホーム」に差し込むか、下のボタンを使ってください。",
+    "Sign in to open this page": "このページを開くにはログインしてください",
+    "Your session is missing or has expired.": "ログインしていないか、セッションの有効期限が切れています。",
+    "This account cannot open this page": "このアカウントではこのページを開けません",
+    "Ask an administrator for access, or sign in with another account.": "管理者にアクセス権を依頼するか、別のアカウントでログインしてください。",
+    "Something went wrong on this page": "このページでエラーが発生しました",
+    "Reload the page. If it keeps happening, try again later.": "ページを再読み込みしてください。解決しない場合は、しばらくしてからもう一度お試しください。",
+    "The site is under maintenance": "サイトはメンテナンス中です"
   }
 }

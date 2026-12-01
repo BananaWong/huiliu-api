@@ -50,14 +50,16 @@ export function createRope(a: Point, b: Point, count = 24): Rope {
 
 /**
  * Advances the cable by one 60 Hz step with its ends held at `a` and `b`.
+ * With `b` null the far end is loose and swings from `a` like a pendulum.
  * Returns how far the fastest point moved, so callers can tell when it rests.
  */
-export function stepRope(rope: Rope, a: Point, b: Point): number {
+export function stepRope(rope: Rope, a: Point, b: Point | null): number {
   const last = rope.count - 1
+  const free = b ? last - 1 : last
   const startX = Float32Array.from(rope.x)
   const startY = Float32Array.from(rope.y)
 
-  for (let i = 1; i < last; i++) {
+  for (let i = 1; i <= free; i++) {
     const vx = (rope.x[i] - rope.px[i]) * DAMPING
     const vy = (rope.y[i] - rope.py[i]) * DAMPING
     rope.px[i] = rope.x[i]
@@ -70,8 +72,10 @@ export function stepRope(rope: Rope, a: Point, b: Point): number {
   for (let pass = 0; pass < ITERATIONS; pass++) {
     rope.x[0] = a.x
     rope.y[0] = a.y
-    rope.x[last] = b.x
-    rope.y[last] = b.y
+    if (b) {
+      rope.x[last] = b.x
+      rope.y[last] = b.y
+    }
     for (let i = 0; i < last; i++) {
       const dx = rope.x[i + 1] - rope.x[i]
       const dy = rope.y[i + 1] - rope.y[i]
@@ -85,11 +89,13 @@ export function stepRope(rope: Rope, a: Point, b: Point): number {
   }
   rope.x[0] = a.x
   rope.y[0] = a.y
-  rope.x[last] = b.x
-  rope.y[last] = b.y
+  if (b) {
+    rope.x[last] = b.x
+    rope.y[last] = b.y
+  }
 
   let moved = 0
-  for (let i = 1; i < last; i++) {
+  for (let i = 1; i <= free; i++) {
     moved = Math.max(
       moved,
       Math.hypot(rope.x[i] - startX[i], rope.y[i] - startY[i])
@@ -103,6 +109,29 @@ export function settleRope(rope: Rope, a: Point, b: Point, maxSteps = 360) {
   rope.length = restLength(Math.hypot(b.x - a.x, b.y - a.y))
   for (let step = 0; step < maxSteps; step++) {
     if (stepRope(rope, a, b) < 0.02 && step > 8) break
+  }
+  rope.px.set(rope.x)
+  rope.py.set(rope.y)
+}
+
+/**
+ * Lays the cable out from `a` towards `towards` with a fixed `length`. With
+ * no direction it hangs straight down, which is where a loose cable rests.
+ */
+export function hangRope(
+  rope: Rope,
+  a: Point,
+  length: number,
+  towards?: Point
+) {
+  const reach = towards ? Math.hypot(towards.x - a.x, towards.y - a.y) : 0
+  const ux = towards && reach > 0 ? (towards.x - a.x) / reach : 0
+  const uy = towards && reach > 0 ? (towards.y - a.y) / reach : 1
+  rope.length = length
+  for (let i = 0; i < rope.count; i++) {
+    const along = (length * i) / (rope.count - 1)
+    rope.x[i] = a.x + ux * along
+    rope.y[i] = a.y + uy * along
   }
   rope.px.set(rope.x)
   rope.py.set(rope.y)

@@ -30,32 +30,6 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
     --relay-field-deep: #061a69;
   }
 
-  /* Anything placed on the blue field reads the theme tokens through this
-     remap, so upstream buttons, switches and menus stay legible there. */
-  .relay-field,
-  .relay-site-header,
-  .relay-console-rail,
-  .relay-auth-panel {
-    --background: var(--relay-field);
-    --foreground: var(--relay-on-field);
-    --muted: rgb(255 255 255 / 0.12);
-    --muted-foreground: var(--relay-on-field-soft);
-    --accent: rgb(255 255 255 / 0.14);
-    --accent-foreground: var(--relay-on-field);
-    --secondary: rgb(255 255 255 / 0.14);
-    --secondary-foreground: var(--relay-on-field);
-    --border: var(--relay-field-line);
-    --input: var(--relay-field-line);
-    --primary: var(--relay-signal);
-    --primary-foreground: var(--relay-signal-ink);
-    --ring: var(--relay-signal);
-    --success: #8df0b5;
-    --skeleton-base: rgb(255 255 255 / 0.14);
-    --skeleton-highlight: rgb(255 255 255 / 0.24);
-    background-color: var(--relay-field);
-    color: var(--relay-on-field);
-  }
-
   .relay-field,
   .relay-auth-panel {
     background-image: var(--relay-grain);
@@ -490,12 +464,6 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
   .relay-catalog-title {
     font-size: clamp(2rem, 5vw, 3.75rem);
     line-height: 1.1;
-  }
-
-  /* The licence notice under the About header draws its own rule. */
-  .relay-about-header {
-    padding-bottom: 0;
-    border-bottom: 0;
   }
 
   .relay-keys-onboarding {

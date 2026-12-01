@@ -7812,6 +7812,26 @@
     "Drag a plug to another socket, or pick one from the lists.": "Drag a plug to another socket, or pick one from the lists.",
     "This reply is a sample. Nothing is sent from this page.": "This reply is a sample. Nothing is sent from this page.",
     "The line is connected.": "The line is connected.",
-    "Images": "Images"
+    "Images": "Images",
+    "Copyright & licenses": "Copyright & licenses",
+    "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.": "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.",
+    "Attribution": "Attribution",
+    "The software is provided under this license, without warranty of any kind.": "The software is provided under this license, without warranty of any kind.",
+    "Running build": "Running build",
+    "Every modification made for this site, listed by date.": "Every modification made for this site, listed by date.",
+    "Additional terms and third-party notices": "Additional terms and third-party notices",
+    "Fonts": "Fonts",
+    "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.": "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.",
+    "This site": "This site",
+    "The site name, logo and page copy belong to the operator of this site.": "The site name, logo and page copy belong to the operator of this site.",
+    "This address is not connected to a page": "This address is not connected to a page",
+    "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.": "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.",
+    "Sign in to open this page": "Sign in to open this page",
+    "Your session is missing or has expired.": "Your session is missing or has expired.",
+    "This account cannot open this page": "This account cannot open this page",
+    "Ask an administrator for access, or sign in with another account.": "Ask an administrator for access, or sign in with another account.",
+    "Something went wrong on this page": "Something went wrong on this page",
+    "Reload the page. If it keeps happening, try again later.": "Reload the page. If it keeps happening, try again later.",
+    "The site is under maintenance": "The site is under maintenance"
   }
 }

@@ -17,7 +17,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useNavigate } from '@tanstack/react-router'
-import { User, Wallet, LogOut, Settings, ShieldCheck } from 'lucide-react'
+import {
+  User,
+  Wallet,
+  LogOut,
+  Scale,
+  Settings,
+  ShieldCheck,
+} from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -135,6 +142,12 @@ export function ProfileDropdown() {
               {t('System Settings')}
             </DropdownMenuItem>
           )}
+
+          {/* huiliu: signed-in pages have no footer; the legal page is reached from here. */}
+          <DropdownMenuItem onClick={() => navigate({ to: '/copyright' })}>
+            <Scale className='size-4' />
+            {t('Copyright & licenses')}
+          </DropdownMenuItem>
 
           <DropdownMenuSeparator />
 

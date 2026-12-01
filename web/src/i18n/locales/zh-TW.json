@@ -7812,6 +7812,26 @@
     "Drag a plug to another socket, or pick one from the lists.": "拖動插頭換一個插孔，或直接點選。",
     "This reply is a sample. Nothing is sent from this page.": "這是範例回應，本頁不會送出任何請求。",
     "The line is connected.": "線接上了。",
-    "Images": "圖片"
+    "Images": "圖片",
+    "Copyright & licenses": "版權與授權",
+    "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.": "本站執行的是開源專案 new-api 的修改版。這一頁列出版權歸屬、授權條款和原始碼位址。",
+    "Attribution": "署名",
+    "The software is provided under this license, without warranty of any kind.": "軟體依該授權條款提供，不附帶任何形式的擔保。",
+    "Running build": "目前執行的建置",
+    "Every modification made for this site, listed by date.": "本站對原專案所做的每項修改，依日期列出。",
+    "Additional terms and third-party notices": "附加條款與第三方聲明",
+    "Fonts": "字型",
+    "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.": "Public Sans、Martian Mono 和 Lora 依 SIL Open Font License 1.1 使用。",
+    "This site": "本站",
+    "The site name, logo and page copy belong to the operator of this site.": "站名、標誌和頁面文案歸本站營運者所有。",
+    "This address is not connected to a page": "這個位址沒有接到任何頁面",
+    "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.": "連結可能輸入錯誤，或頁面已經移走。把插頭拖到「主頁」，或使用下方的按鈕。",
+    "Sign in to open this page": "登入後才能開啟這個頁面",
+    "Your session is missing or has expired.": "登入狀態不存在，或已經過期。",
+    "This account cannot open this page": "目前帳號沒有權限開啟這個頁面",
+    "Ask an administrator for access, or sign in with another account.": "可以請管理員開通權限，或換一個帳號登入。",
+    "Something went wrong on this page": "這個頁面發生錯誤",
+    "Reload the page. If it keeps happening, try again later.": "請重新整理頁面；如果仍然出錯，請稍後再試。",
+    "The site is under maintenance": "站點正在維護"
   }
 }

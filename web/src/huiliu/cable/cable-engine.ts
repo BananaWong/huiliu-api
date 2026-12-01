@@ -4,6 +4,7 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 */
 import {
   createRope,
+  hangRope,
   joltRope,
   pushRope,
   restLength,
@@ -30,6 +31,8 @@ type Flight = { from: Point; step: number; steps: number }
 
 const STEP_MS = 1000 / 60
 const PULSE_SPAN = 0.07
+/** How far from its tip a plug's boot starts covering the cable, in pixels. */
+const PLUG_OVERLAP = 12
 
 /**
  * Drives one cable: holds the physics state, writes the SVG attributes each
@@ -40,6 +43,8 @@ export class CableEngine {
   private ends: [Point, Point]
   private targets: [Point, Point]
   private held: [boolean, boolean] = [false, false]
+  /** The second plug is in no socket: the cable hangs from the first. */
+  private loose = false
   private flights: [Flight | null, Flight | null] = [null, null]
   private pulses: Pulse[] = []
   private frame = 0
@@ -61,6 +66,7 @@ export class CableEngine {
 
   /** Moves the plugs to their sockets. `instant` skips the flight and the swing. */
   place(a: Point, b: Point, instant = false) {
+    this.loose = false
     this.targets = [{ ...a }, { ...b }]
     if (instant || this.reduced) {
       this.ends = [{ ...a }, { ...b }]
@@ -71,6 +77,35 @@ export class CableEngine {
       return
     }
     this.fly(0)
+    this.fly(1)
+    this.wake()
+  }
+
+  /**
+   * Hangs the cable from `a` with its second plug loose. Given `from`, the
+   * cable starts stretched towards that point and swings down to rest.
+   */
+  hang(a: Point, length: number, from?: Point) {
+    this.loose = true
+    this.targets = [{ ...a }, { ...a }]
+    this.held = [false, false]
+    this.flights = [null, null]
+    this.ends[0] = { ...a }
+    hangRope(this.rope, a, length, this.reduced ? undefined : from)
+    this.followLooseEnd()
+    this.draw(performance.now())
+    if (from && !this.reduced) this.wake()
+  }
+
+  /** Sends the loose plug into the socket at `b`. */
+  plug(b: Point) {
+    this.loose = false
+    this.held[1] = false
+    this.targets[1] = { ...b }
+    if (this.reduced) {
+      this.place(this.targets[0], b, true)
+      return
+    }
     this.fly(1)
     this.wake()
   }
@@ -86,9 +121,15 @@ export class CableEngine {
   hold(end: CableEnd, at: Point) {
     this.held[end] = true
     this.flights[end] = null
-    this.ends[end] = { ...at }
+    this.ends[end] = this.loose ? this.withinReach(at) : { ...at }
     if (this.reduced) {
-      settleRope(this.rope, this.ends[0], this.ends[1], 90)
+      if (this.loose) {
+        for (let step = 0; step < 90; step++) {
+          stepRope(this.rope, this.ends[0], this.ends[1])
+        }
+      } else {
+        settleRope(this.rope, this.ends[0], this.ends[1], 90)
+      }
       this.draw(performance.now())
       return
     }
@@ -98,6 +139,17 @@ export class CableEngine {
   /** The pointer lets go: the plug returns to its socket. */
   release(end: CableEnd) {
     this.held[end] = false
+    if (this.loose) {
+      // Nothing to return to: it drops and swings until it hangs still.
+      if (this.reduced) {
+        hangRope(this.rope, this.ends[0], this.rope.length)
+        this.followLooseEnd()
+        this.draw(performance.now())
+        return
+      }
+      this.wake()
+      return
+    }
     if (this.reduced) {
       this.place(this.targets[0], this.targets[1], true)
       return
@@ -137,6 +189,23 @@ export class CableEngine {
     cancelAnimationFrame(this.frame)
     this.frame = 0
     this.visible = false
+  }
+
+  /** A loose cable cannot stretch: the held plug stays within its length. */
+  private withinReach(at: Point): Point {
+    const from = this.ends[0]
+    const limit = Math.max(this.rope.length - 2, 1)
+    const distance = Math.hypot(at.x - from.x, at.y - from.y)
+    if (distance <= limit) return { ...at }
+    return {
+      x: from.x + ((at.x - from.x) * limit) / distance,
+      y: from.y + ((at.y - from.y) * limit) / distance,
+    }
+  }
+
+  private followLooseEnd() {
+    const last = this.rope.count - 1
+    this.ends[1] = { x: this.rope.x[last], y: this.rope.y[last] }
   }
 
   /** Sends a free plug towards its socket; a longer trip takes a little longer. */
@@ -211,6 +280,12 @@ export class CableEngine {
         this.flights[end] = null
       }
     }
+    if (this.loose) {
+      if (this.held[1]) return stepRope(this.rope, this.ends[0], this.ends[1])
+      const moved = stepRope(this.rope, this.ends[0], null)
+      this.followLooseEnd()
+      return moved
+    }
     const reach = Math.hypot(
       this.ends[1].x - this.ends[0].x,
       this.ends[1].y - this.ends[0].y
@@ -225,7 +300,9 @@ export class CableEngine {
 
   private draw(now: number) {
     const rope = this.rope
-    const path = ropePath(rope)
+    // The cable stops inside each plug's boot, so the pin shows on its own.
+    const trim = Math.min(PLUG_OVERLAP / Math.max(rope.length, 1), 0.2)
+    const path = ropePath(rope, trim, 1 - trim)
     for (const stroke of this.nodes.strokes) stroke.setAttribute('d', path)
 
     const last = rope.count - 1

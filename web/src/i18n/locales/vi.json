@@ -7812,6 +7812,26 @@
     "Drag a plug to another socket, or pick one from the lists.": "Kéo phích cắm sang ổ khác, hoặc chọn trong danh sách.",
     "This reply is a sample. Nothing is sent from this page.": "Đây là phản hồi mẫu. Trang này không gửi yêu cầu nào.",
     "The line is connected.": "Đường dây đã được nối.",
-    "Images": "Hình ảnh"
+    "Images": "Hình ảnh",
+    "Copyright & licenses": "Bản quyền và giấy phép",
+    "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.": "Trang này chạy một phiên bản đã sửa đổi của dự án mã nguồn mở new-api. Trang này nêu chủ sở hữu bản quyền, giấy phép và nơi lấy mã nguồn.",
+    "Attribution": "Ghi công",
+    "The software is provided under this license, without warranty of any kind.": "Phần mềm được cung cấp theo giấy phép này, không kèm bất kỳ bảo đảm nào.",
+    "Running build": "Bản dựng đang chạy",
+    "Every modification made for this site, listed by date.": "Mọi sửa đổi dành cho trang này, liệt kê theo ngày.",
+    "Additional terms and third-party notices": "Điều khoản bổ sung và thông báo của bên thứ ba",
+    "Fonts": "Phông chữ",
+    "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.": "Public Sans, Martian Mono và Lora được dùng theo SIL Open Font License 1.1.",
+    "This site": "Trang này",
+    "The site name, logo and page copy belong to the operator of this site.": "Tên trang, logo và nội dung trang thuộc về đơn vị vận hành trang này.",
+    "This address is not connected to a page": "Địa chỉ này không dẫn tới trang nào",
+    "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.": "Liên kết có thể bị gõ sai, hoặc trang đã được chuyển đi. Kéo đầu cắm vào Trang chủ, hoặc dùng các nút bên dưới.",
+    "Sign in to open this page": "Đăng nhập để mở trang này",
+    "Your session is missing or has expired.": "Phiên đăng nhập không tồn tại hoặc đã hết hạn.",
+    "This account cannot open this page": "Tài khoản này không thể mở trang này",
+    "Ask an administrator for access, or sign in with another account.": "Hãy nhờ quản trị viên cấp quyền, hoặc đăng nhập bằng tài khoản khác.",
+    "Something went wrong on this page": "Trang này đã gặp lỗi",
+    "Reload the page. If it keeps happening, try again later.": "Hãy tải lại trang. Nếu lỗi vẫn xảy ra, hãy thử lại sau.",
+    "The site is under maintenance": "Trang đang được bảo trì"
   }
 }

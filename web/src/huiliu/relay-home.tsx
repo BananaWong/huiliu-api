@@ -6,7 +6,6 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
-import { Footer } from '@/components/layout/components/footer'
 import { Button } from '@/components/ui/button'
 import { useStatus } from '@/hooks/use-status'
 import { useTopNavLinks } from '@/hooks/use-top-nav-links'
@@ -37,80 +36,75 @@ export function RelayHome(props: { isAuthenticated: boolean }) {
   }
 
   return (
-    <>
-      <main id='content' className='relay-home'>
-        <section className='relay-field' aria-labelledby='relay-title'>
-          <div className='relay-width'>
-            <div className='relay-lede'>
-              <h1 id='relay-title'>
-                <span>{t('One endpoint.')}</span>
-                <span>{t('More models.')}</span>
-              </h1>
-              <p>
-                {t(
-                  'Connect with the OpenAI SDK you already use. Manage keys and see what each request costs in one console.'
-                )}
-              </p>
-              <div className='relay-actions'>
-                <Button
-                  size='lg'
-                  className='relay-start'
-                  render={
-                    <Link
-                      to={nextRoute}
-                      search={
-                        nextRoute === '/sign-in'
-                          ? { redirect: '/keys' }
-                          : undefined
-                      }
-                    />
-                  }
+    <main id='content' className='relay-home'>
+      <section className='relay-field' aria-labelledby='relay-title'>
+        <div className='relay-width'>
+          <div className='relay-lede'>
+            <h1 id='relay-title'>
+              <span>{t('One endpoint.')}</span>
+              <span>{t('More models.')}</span>
+            </h1>
+            <p>
+              {t(
+                'Connect with the OpenAI SDK you already use. Manage keys and see what each request costs in one console.'
+              )}
+            </p>
+            <div className='relay-actions'>
+              <Button
+                size='lg'
+                className='relay-start'
+                render={
+                  <Link
+                    to={nextRoute}
+                    search={
+                      nextRoute === '/sign-in'
+                        ? { redirect: '/keys' }
+                        : undefined
+                    }
+                  />
+                }
+              >
+                {startLabel}
+              </Button>
+              <div className='relay-endpoint'>
+                <span>{t('API Base URL')}</span>
+                <code>{baseUrl}</code>
+                <CopyButton
+                  value={baseUrl}
+                  size='sm'
+                  aria-label={t('Copy API URL')}
                 >
-                  {startLabel}
-                </Button>
-                <div className='relay-endpoint'>
-                  <span>{t('API Base URL')}</span>
-                  <code>{baseUrl}</code>
-                  <CopyButton
-                    value={baseUrl}
-                    size='sm'
-                    aria-label={t('Copy API URL')}
-                  >
-                    {t('Copy')}
-                  </CopyButton>
-                </div>
+                  {t('Copy')}
+                </CopyButton>
               </div>
             </div>
-            <PatchBay origin={origin} />
           </div>
-        </section>
+          <PatchBay origin={origin} />
+        </div>
+      </section>
 
-        <section
-          className='relay-width relay-start-here'
-          aria-labelledby='relay-steps-title'
-        >
-          <h2 id='relay-steps-title'>{t('Make your first request')}</h2>
-          <ol className='relay-steps'>
-            <li>{t('Create an API key in the console.')}</li>
-            <li>
-              {t('Run the example to list the models your key can access.')}
-            </li>
-            <li>
-              {t('Use a model ID from the response in your next request.')}
-            </li>
-          </ol>
-          {pricingEnabled && (
-            <Button
-              className='px-0'
-              variant='link'
-              render={<Link to='/pricing' />}
-            >
-              {t('Model Square')}
-            </Button>
-          )}
-        </section>
-      </main>
-      <Footer className='relay-footer' columns={[]} showTagline={false} />
-    </>
+      <section
+        className='relay-width relay-start-here'
+        aria-labelledby='relay-steps-title'
+      >
+        <h2 id='relay-steps-title'>{t('Make your first request')}</h2>
+        <ol className='relay-steps'>
+          <li>{t('Create an API key in the console.')}</li>
+          <li>
+            {t('Run the example to list the models your key can access.')}
+          </li>
+          <li>{t('Use a model ID from the response in your next request.')}</li>
+        </ol>
+        {pricingEnabled && (
+          <Button
+            className='px-0'
+            variant='link'
+            render={<Link to='/pricing' />}
+          >
+            {t('Model Square')}
+          </Button>
+        )}
+      </section>
+    </main>
   )
 }

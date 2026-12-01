@@ -7812,6 +7812,26 @@
     "Drag a plug to another socket, or pick one from the lists.": "Перетащите штекер в другое гнездо или выберите вариант в списках.",
     "This reply is a sample. Nothing is sent from this page.": "Это пример ответа. Страница не отправляет запросов.",
     "The line is connected.": "Линия подключена.",
-    "Images": "Изображения"
+    "Images": "Изображения",
+    "Copyright & licenses": "Авторские права и лицензии",
+    "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.": "Этот сайт работает на изменённой версии открытого проекта new-api. На этой странице указаны правообладатели, лицензия и адрес исходного кода.",
+    "Attribution": "Указание авторства",
+    "The software is provided under this license, without warranty of any kind.": "Программа предоставляется на условиях этой лицензии, без каких-либо гарантий.",
+    "Running build": "Работающая сборка",
+    "Every modification made for this site, listed by date.": "Все изменения, внесённые для этого сайта, по датам.",
+    "Additional terms and third-party notices": "Дополнительные условия и уведомления третьих лиц",
+    "Fonts": "Шрифты",
+    "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.": "Public Sans, Martian Mono и Lora используются по лицензии SIL Open Font License 1.1.",
+    "This site": "Этот сайт",
+    "The site name, logo and page copy belong to the operator of this site.": "Название сайта, логотип и тексты страниц принадлежат оператору этого сайта.",
+    "This address is not connected to a page": "Этот адрес не ведёт ни на одну страницу",
+    "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.": "Возможно, ссылка набрана с ошибкой или страницу перенесли. Перетащите штекер в гнездо «Главная» или воспользуйтесь кнопками.",
+    "Sign in to open this page": "Войдите, чтобы открыть эту страницу",
+    "Your session is missing or has expired.": "Сеанс отсутствует или истёк.",
+    "This account cannot open this page": "У этой учётной записи нет доступа к странице",
+    "Ask an administrator for access, or sign in with another account.": "Попросите доступ у администратора или войдите под другой учётной записью.",
+    "Something went wrong on this page": "На этой странице произошла ошибка",
+    "Reload the page. If it keeps happening, try again later.": "Обновите страницу. Если ошибка повторяется, попробуйте позже.",
+    "The site is under maintenance": "Сайт на обслуживании"
   }
 }

@@ -96,7 +96,9 @@ test.each([
     render(<RouterProvider router={afterReload} />)
     await screen.findByText('Current page')
     await act(() => afterReload.navigate({ to: '/wallet' }))
-    expect(await screen.findByText(/Oops! Something went wrong/)).toBeVisible()
+    expect(
+      await screen.findByText(/Something went wrong on this page/)
+    ).toBeVisible()
     expect(screen.queryByText('500')).not.toBeInTheDocument()
     expect(reload).toHaveBeenCalledTimes(1)
   }
@@ -115,7 +117,7 @@ test('failed and repeated intent preloads keep the current page usable until nav
   expect(screen.getByText('Current page')).toBeVisible()
   expect(reload).not.toHaveBeenCalled()
   expect(
-    screen.queryByText(/Oops! Something went wrong/)
+    screen.queryByText(/Something went wrong on this page/)
   ).not.toBeInTheDocument()
   await act(() => router.navigate({ to: '/wallet' }))
   await waitFor(() => expect(reload).toHaveBeenCalledTimes(1))
@@ -130,9 +132,8 @@ test.each([undefined, 429, 500])(
     await screen.findByText('Current page')
     await act(() => router.navigate({ to: '/wallet' }))
     if (status) {
-      expect(
-        await screen.findByRole('heading', { name: String(status) })
-      ).toBeVisible()
+      // huiliu: the status is set large beside the heading that states the problem.
+      expect(await screen.findByText(String(status))).toBeVisible()
     } else {
       expect(screen.queryByText('500')).not.toBeInTheDocument()
     }
@@ -162,7 +163,9 @@ test('a chunk failure with blocked session storage shows the error without riski
   render(<RouterProvider router={router} />)
   await screen.findByText('Current page')
   await act(() => router.navigate({ to: '/wallet' }))
-  expect(await screen.findByText(/Oops! Something went wrong/)).toBeVisible()
+  expect(
+    await screen.findByText(/Something went wrong on this page/)
+  ).toBeVisible()
   expect(screen.queryByText('500')).not.toBeInTheDocument()
   expect(reload).not.toHaveBeenCalled()
 })

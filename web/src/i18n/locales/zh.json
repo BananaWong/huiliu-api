@@ -7812,6 +7812,26 @@
     "Drag a plug to another socket, or pick one from the lists.": "拖动插头换一个插孔，或者直接点选。",
     "This reply is a sample. Nothing is sent from this page.": "这是示例响应，本页不会发出任何请求。",
     "The line is connected.": "线接上了。",
-    "Images": "图片"
+    "Images": "图片",
+    "Copyright & licenses": "版权与许可",
+    "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.": "本站运行的是开源项目 new-api 的修改版。这一页列出版权归属、许可证和源码地址。",
+    "Attribution": "署名",
+    "The software is provided under this license, without warranty of any kind.": "软件按该许可证提供，不附带任何形式的担保。",
+    "Running build": "当前运行的构建",
+    "Every modification made for this site, listed by date.": "本站对原项目所做的每项修改，按日期列出。",
+    "Additional terms and third-party notices": "附加条款与第三方声明",
+    "Fonts": "字体",
+    "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.": "Public Sans、Martian Mono 和 Lora 依据 SIL Open Font License 1.1 使用。",
+    "This site": "本站",
+    "The site name, logo and page copy belong to the operator of this site.": "站名、标志和页面文案归本站运营者所有。",
+    "This address is not connected to a page": "这个地址没有接到任何页面",
+    "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.": "链接可能输错了，或者页面已经移走。把插头拖到「主页」，或者用下面的按钮。",
+    "Sign in to open this page": "登录后才能打开这个页面",
+    "Your session is missing or has expired.": "登录状态不存在，或者已经过期。",
+    "This account cannot open this page": "当前账号没有权限打开这个页面",
+    "Ask an administrator for access, or sign in with another account.": "可以请管理员开通权限，或者换一个账号登录。",
+    "Something went wrong on this page": "这个页面出错了",
+    "Reload the page. If it keeps happening, try again later.": "请刷新页面；如果仍然出错，请稍后再试。",
+    "The site is under maintenance": "站点正在维护"
   }
 }

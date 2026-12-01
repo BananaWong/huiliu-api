@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   createRope,
+  hangRope,
   joltRope,
   pushRope,
   restLength,
@@ -121,5 +122,40 @@ describe('ropePath', () => {
     const rope = createRope(A, B)
 
     expect(ropePath(rope, -0.5, 1.5)).toBe(ropePath(rope))
+  })
+})
+
+describe('a cable with one end loose', () => {
+  it('hangs straight down from its plug when nothing holds it out', () => {
+    const rope = createRope(A, A)
+    hangRope(rope, A, 300)
+
+    const last = rope.count - 1
+    expect(rope.x[last]).toBeCloseTo(A.x, 3)
+    expect(rope.y[last]).toBeCloseTo(A.y + 300, 3)
+    expect(polylineLength(rope)).toBeCloseTo(300, 1)
+  })
+
+  it('swings down from the side and comes to rest under its plug', () => {
+    const rope = createRope(A, A)
+    hangRope(rope, A, 300, { x: A.x + 300, y: A.y })
+    for (let step = 0; step < 2400; step++) stepRope(rope, A, null)
+
+    const last = rope.count - 1
+    expect(rope.x[0]).toBe(A.x)
+    expect(rope.y[0]).toBe(A.y)
+    expect(Math.abs(rope.x[last] - A.x)).toBeLessThan(3)
+    // Its own weight stretches it a few percent, no more.
+    expect(rope.y[last]).toBeGreaterThan(A.y + 295)
+    expect(rope.y[last]).toBeLessThan(A.y + 318)
+  })
+
+  it('stretches by no more than a tenth while the loose end falls', () => {
+    const rope = createRope(A, A)
+    hangRope(rope, A, 300, { x: A.x + 300, y: A.y })
+    for (let step = 0; step < 40; step++) stepRope(rope, A, null)
+
+    expect(polylineLength(rope)).toBeGreaterThan(295)
+    expect(polylineLength(rope)).toBeLessThan(330)
   })
 })

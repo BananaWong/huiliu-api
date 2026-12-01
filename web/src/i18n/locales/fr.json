@@ -7812,6 +7812,26 @@
     "Drag a plug to another socket, or pick one from the lists.": "Faites glisser une fiche vers une autre prise, ou choisissez dans les listes.",
     "This reply is a sample. Nothing is sent from this page.": "Cette réponse est un exemple. Cette page n'envoie aucune requête.",
     "The line is connected.": "La ligne est branchée.",
-    "Images": "Images"
+    "Images": "Images",
+    "Copyright & licenses": "Droits d'auteur et licences",
+    "This site runs a modified version of the open-source project new-api. This page lists who holds the copyright, the license, and where to get the source code.": "Ce site fonctionne avec une version modifiée du projet open source new-api. Cette page indique les titulaires des droits, la licence et l'adresse du code source.",
+    "Attribution": "Attribution",
+    "The software is provided under this license, without warranty of any kind.": "Le logiciel est fourni selon cette licence, sans garantie d'aucune sorte.",
+    "Running build": "Version en service",
+    "Every modification made for this site, listed by date.": "Toutes les modifications apportées pour ce site, classées par date.",
+    "Additional terms and third-party notices": "Conditions supplémentaires et mentions de tiers",
+    "Fonts": "Polices",
+    "Public Sans, Martian Mono and Lora are used under the SIL Open Font License 1.1.": "Public Sans, Martian Mono et Lora sont utilisées sous la SIL Open Font License 1.1.",
+    "This site": "Ce site",
+    "The site name, logo and page copy belong to the operator of this site.": "Le nom du site, le logo et les textes des pages appartiennent à l'exploitant de ce site.",
+    "This address is not connected to a page": "Cette adresse ne mène à aucune page",
+    "The link may be mistyped, or the page has moved. Drag the plug to Home, or use the buttons.": "Le lien est peut-être mal saisi, ou la page a été déplacée. Faites glisser la fiche vers Accueil, ou utilisez les boutons.",
+    "Sign in to open this page": "Connectez-vous pour ouvrir cette page",
+    "Your session is missing or has expired.": "Votre session est absente ou a expiré.",
+    "This account cannot open this page": "Ce compte ne peut pas ouvrir cette page",
+    "Ask an administrator for access, or sign in with another account.": "Demandez l'accès à un administrateur, ou connectez-vous avec un autre compte.",
+    "Something went wrong on this page": "Une erreur s'est produite sur cette page",
+    "Reload the page. If it keeps happening, try again later.": "Rechargez la page. Si le problème persiste, réessayez plus tard.",
+    "The site is under maintenance": "Le site est en maintenance"
   }
 }

@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { SignalLoader } from '@/huiliu/signal-loader'
 import { cn } from '@/lib/utils'
 
 interface LoadingStateProps {
@@ -56,9 +57,7 @@ export function LoadingState(props: LoadingStateProps) {
         props.className
       )}
     >
-      <div className='animate-spin'>
-        <Loader2 className={iconSize} />
-      </div>
+      <SignalLoader size={props.size} />
       <p className='text-muted-foreground text-sm'>
         {props.message ?? t('Loading...')}
       </p>
