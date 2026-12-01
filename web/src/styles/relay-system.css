@@ -619,6 +619,15 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
   }
 }
 
+/* The main action of the phone menu, a plain link upstream. */
+[data-theme-preset='huiliu'] .relay-mobile-cta {
+  --radius: 1.5rem;
+  height: 2.75rem;
+  color: var(--primary-foreground);
+  background-color: var(--primary);
+  font-weight: 700;
+}
+
 /* ── Sign-in and sign-up forms ────────────────────────────────────────── */
 
 .relay-auth-form h2 {
