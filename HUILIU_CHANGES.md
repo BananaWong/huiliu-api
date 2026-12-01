@@ -194,4 +194,6 @@ Design of every page other than the homepage
   `web/src/components/navigation-progress.tsx`: waiting is a signal travelling along a line; the
   navigation progress bar is yellow in the `huiliu` preset.
 - `web/src/huiliu/auth-shell.tsx`: larger title and taller fields on the sign-in and sign-up forms.
+- `web/src/components/layout/components/public-header.tsx`: class hook on the sign-in link of the
+  phone menu, drawn as the primary action.
 - Locale files: strings for the above in all seven languages.
