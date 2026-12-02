@@ -87,7 +87,7 @@ export function ModelStatusPage() {
                     <TableCell>
                       {row.requests ? (
                         <>
-                          {formatPercent(row.success_rate)}
+                          {formatPercent(row.success_rate * 100)}
                           <span className='text-muted-foreground'>
                             {' · '}
                             {t('{{count}} requests', { count: row.requests })}

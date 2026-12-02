@@ -5,7 +5,10 @@ licensed under the GNU Affero General Public License v3.0. See HUILIU_CHANGES.md
 import { api } from '@/lib/api'
 import { requireServerSuccess } from '@/lib/server-error-message'
 
-/** Request outcomes over a window; times are unix seconds, durations seconds. */
+/**
+ * Request outcomes over a window; times are unix seconds, durations seconds,
+ * success_rate a fraction from 0 to 1.
+ */
 export type HealthStats = {
   requests: number
   successes: number
@@ -46,6 +49,7 @@ export type ModelStatusRow = {
   model: string
   status: ModelStatus
   requests: number
+  /** Fraction from 0 to 1. */
   success_rate: number
   p50_seconds: number
   last_success_at: number

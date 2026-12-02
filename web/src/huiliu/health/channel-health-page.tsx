@@ -47,7 +47,7 @@ function StatsCell(props: {
   return (
     <div className='space-y-0.5'>
       <div>
-        {formatPercent(stats.success_rate)}
+        {formatPercent(stats.success_rate * 100)}
         <span className='text-muted-foreground'>
           {' · '}
           {t('{{count}} requests', { count: stats.requests })}
@@ -167,7 +167,8 @@ export function ChannelHealthPage() {
                       <div className='text-muted-foreground mt-1 space-y-0.5 text-xs'>
                         {row.models.map((m) => (
                           <div key={m.model}>
-                            {m.model}: {formatPercent(m.day.success_rate)} ·{' '}
+                            {m.model}: {formatPercent(m.day.success_rate * 100)}{' '}
+                            ·{' '}
                             {t('{{count}} requests', { count: m.day.requests })}
                           </div>
                         ))}
